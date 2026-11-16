@@ -36,7 +36,7 @@ To view the leads and contacts that you can access, select **[!UICONTROL Prospec
 
 * **[!UICONTROL Leads]** Leads assigned to you in the connected CRM.
 * **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, with their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.
-* **[!UICONTROL Marketing Highlights]** Prospects with live Marketo activity, such as email opens or clicks.
+* **[!UICONTROL Marketing Highlights]** Prospects sent from Marketo Engage trigger or batch Smart Campaigns, including engagement such as email opens or clicks.
 * **[!UICONTROL People list]** Prospects that you import or add manually.
 
 ## Review prospect context and export the list
@@ -93,16 +93,16 @@ You can also filter contacts by fields from their associated account, such as in
 
 ### Filter by Marketing Highlights
 
-Review and prioritize prospects by their live [!DNL Marketo] engagement, such as email activity, web visits, and form fills. Engagement appears in near real time, as it happens.
+Review and prioritize prospects sent from [!DNL Marketo Engage], including email activity, web visits, and form fills. Trigger campaigns send engagement as it happens, and batch campaigns send qualifying leads each time they run.
 
 To filter prospects by Marketing Highlights:
 
 1. Select **[!UICONTROL Filter]**.
 1. Add a Marketing Highlights filter and set the activity type, campaign, or other attributes to focus on the engagement that matters.
 
-Each prospect shows their latest [!DNL Marketo] activity along with recent history.
+Each prospect shows their latest [!DNL Marketo] activity along with recent history. The activity can show how a lead arrived, for example **[!UICONTROL Added from Batch Campaign]**.
 
-Marketing Highlights is available in all production regions. An administrator completes a one-time setup that connects [!DNL Marketo] to Marketo Qualifier. See [Set up Marketing Highlights](integrations.md#turn-on-marketo-engagement-filtering).
+Marketing Highlights is available in all production regions. To send leads with the **[!UICONTROL Send to Marketo Qualifier]** flow step, see [Set up Marketing Highlights](marketing-highlights-setup.md).
 
 ## Review prospect details
 

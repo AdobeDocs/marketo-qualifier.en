@@ -94,16 +94,19 @@ Every filter from the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists
 
 All targeting filters are saved with the workflow and applied automatically when you add prospects. [Agent suggestions](tasks.md#agent-suggestions) use the same full set of filters, so recommended prospects match your targeting criteria.
 
-### Automatically enroll prospects from Marketing Highlights
+### Get recommendations from Marketing Highlights {#automatically-enroll-prospects-from-marketing-highlights}
 
-An Outbound Workflow can evaluate live Marketing Highlights activity against its targeting criteria. When activity matches, [!DNL Marketo Qualifier] resolves the prospect's CRM owner by email and enrolls the prospect only in an eligible workflow that belongs to that representative.
+An Outbound Workflow can evaluate leads and activity from Marketing Highlights against its targeting criteria. Send leads from a trigger or batch Smart Campaign with the **[!UICONTROL Send to Marketo Qualifier]** flow step in [!DNL Marketo Engage]. See [Set up Marketing Highlights](marketing-highlights-setup.md).
 
-Automatic enrollment follows this sequence:
+When the criteria match, [!DNL Marketo Qualifier] resolves the lead's owner from Salesforce or Microsoft Dynamics 365 and recommends the lead only to that representative. Leads are not enrolled automatically.
+
+Recommendations follow this sequence:
 
 1. A representative defines the workflow's targeting criteria.
-1. Live [!DNL Marketo] activity arrives for a prospect.
-1. [!DNL Marketo Qualifier] resolves the prospect's owner from Salesforce or Microsoft Dynamics and evaluates the activity against the owner's eligible workflows.
-1. When the criteria match, the prospect is enrolled and outreach starts.
+1. A lead arrives in Marketing Highlights from a Marketo Engage Smart Campaign.
+1. Marketo Qualifier matches the lead to its CRM owner and evaluates the lead and activity against the owner's eligible workflows.
+1. When the criteria match, the owner receives a recommendation in **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**.
+1. The owner reviews the recommended prospect and generated emails, then [approves and enrolls the prospect](#approve-and-enroll-prospects) before outreach begins.
 
 If another representative is already contacting the prospect, [!DNL Marketo Qualifier] displays a warning before duplicate outreach starts.
 

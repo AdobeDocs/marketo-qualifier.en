@@ -182,7 +182,7 @@ When activity sync is off, Marketo Qualifier continues to use inbound CRM data b
 
 Marketing Highlights lets representatives find and prioritize prospects by their live [!DNL Marketo] engagement, such as email opens and clicks. See [Filter by Marketing Highlights](prospects.md#filter-by-marketing-highlights).
 
-An administrator completes a one-time setup that connects [!DNL Marketo] to Marketo Qualifier for the relevant org and sandbox. The setup covers creating API credentials in the Adobe Developer Console, configuring a webhook in [!DNL Marketo], and adding that webhook to a trigger Smart Campaign. See [Set up Marketing Highlights](marketing-highlights-setup.md) for complete steps.
+Add the **[!UICONTROL Send to Marketo Qualifier]** flow step to a trigger or batch Smart Campaign in [!DNL Marketo Engage] to send qualifying leads, with no webhook or API credentials to configure. See [Set up Marketing Highlights](marketing-highlights-setup.md) for prerequisites and steps.
 
 Marketing Highlights is available in all production regions: North America, EMEA, and Australia.
 

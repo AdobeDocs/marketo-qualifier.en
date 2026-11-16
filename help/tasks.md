@@ -107,6 +107,8 @@ Completed, skipped, and canceled tasks are final. Their actions are no longer av
 
 The **[!UICONTROL Agent suggestions]** tab lists prospects recommended for enrollment using the full set of configured [Outbound Workflow targeting filters](outbound-workflows.md#step-2-configure-targeting-filters). To turn on recommendations, see [Outbound Workflows](outbound-workflows.md).
 
+Leads sent from [!DNL Marketo Engage] with the **[!UICONTROL Send to Marketo Qualifier]** flow step can also appear here when they match an Outbound Workflow's targeting criteria. Each lead is recommended only to its owner in the connected Salesforce or Microsoft Dynamics 365 CRM. The owner reviews and approves the prospect before enrollment and outreach; sending a lead from Marketo Engage does not enroll it automatically. See [Set up Marketing Highlights](marketing-highlights-setup.md).
+
 To review a suggestion in the work panel, select it:
 
 * A recency badge marks each suggestion as **[!UICONTROL New]** or **[!UICONTROL Previous]**.
