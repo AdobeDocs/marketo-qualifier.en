@@ -14,6 +14,7 @@ role_v2:
 
 ## Nov 2026 release
 
+* Send leads from [!DNL Marketo Engage] to [!DNL Marketo Qualifier] by adding the **[!UICONTROL Send to Marketo Qualifier]** flow step to any trigger or batch Smart Campaign, with no webhook or API credentials to set up. Leads that match an Outbound Workflow are recommended to their owner for review. [Learn more](marketing-highlights-setup.md).
 * Describe who you want to reach in plain language and turn it into CRM lead and contact filters, use every Leads and Contacts filter in Outbound Workflow targeting, and preview matching prospects before you save. [Learn more](outbound-workflows.md#step-2-configure-targeting-filters).
 * Filter prospects by several values at once in text fields such as Job title and Email, with up to five values per filter. [Learn more](prospects.md#filter-and-find-prospects).
 * Review, edit, and send AI draft replies to prospect replies directly from an Outbound Workflow, or reject drafts that do not fit. [Learn more](outbound-workflows.md#review-and-send-ai-draft-replies).
@@ -39,7 +40,7 @@ This release includes:
 
 * View [!DNL Marketo Sales Insights] and agentic data in the embedded CRM plugin, and add prospects to [!DNL Marketo Qualifier]. [Learn more](admin-settings.md#crm-mcp-and-the-embedded-plugin).
 * Prioritize CRM leads with Best Bets, My Watch List, web activity, email engagement, and webinar activity. [Learn more](admin-settings.md#prioritize-leads-in-the-crm-plugin).
-* Automatically enroll prospects in Outbound Workflows when their live [!DNL Marketo] activity matches the workflow criteria. [Learn more](home.md#automatically-enroll-prospects-from-marketing-highlights).
+* Get recommendations for prospects whose [!DNL Marketo] activity matches an Outbound Workflow's targeting criteria. The owning representative reviews and approves prospects before enrollment and outreach. [Learn more](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights).
 * Review prospect context and export the prospect list, and view AI person summaries on [!DNL Marketo Optimizer] Prime and Ultimate instances. [Learn more](prospects.md#review-prospect-context-and-export-the-list).
 * Review and approve generated prospect emails from the task queue, and reply with agent suggestions during an Outbound Workflow. [Learn more](tasks.md).
 

@@ -1,6 +1,6 @@
 ---
 title: Set Up Marketing Highlights
-description: Learn how to connect Marketo to Adobe Marketo Qualifier so representatives can view and filter prospects by live Marketo activity in Marketing Highlights.
+description: Learn how to send leads from Marketo Engage to Marketo Qualifier with a Smart Campaign flow step and get Marketing Highlights recommendations for review.
 feature: Agentic AI, Sales Insights, Account Journeys
 role: Admin
 product_v2:
@@ -25,22 +25,55 @@ topic_v2:
 
 # Set up Marketing Highlights
 
-Marketing Highlights shows each prospect's live [!DNL Marketo] activity, such as email opens and clicks, web visits, and form fills. This article explains how to connect your [!DNL Marketo] instance so that activity flows in.
+Send leads from [!DNL Adobe Marketo Engage] to [!DNL Adobe Marketo Qualifier] by adding the **[!UICONTROL Send to Marketo Qualifier]** flow step to a Smart Campaign. Representatives see the leads and the activity that sent them on **[!UICONTROL Prospects]** > **[!UICONTROL Marketing Highlights]**.
+
+The flow step works with both types of Smart Campaign:
+
+* **Trigger campaigns** send engagement as it happens, such as email opens and clicks, link clicks, form fills, and web page visits.
+* **Batch campaigns** send the qualifying leads each time the campaign runs.
+
+When a lead matches an Outbound Workflow's targeting criteria, Marketo Qualifier recommends the lead to its owner in your connected CRM. The owning representative reviews and approves the lead before enrollment and outreach. Leads are not enrolled automatically.
+
+Marketing Highlights is available in all production regions: North America, EMEA, and Australia.
+
+## Before you begin {#before-you-begin}
+
+Confirm these prerequisites before adding the flow step:
+
+* A Marketo administrator has turned on **[!UICONTROL Send to Marketo Qualifier]** for your Marketo Engage instance in **[!UICONTROL Admin]**.
+* Marketo Qualifier is [connected to Salesforce or Microsoft Dynamics 365](getting-started.md#connect-your-crm), so each lead can be matched to its CRM owner.
 
 >[!IMPORTANT]
 >
->Completing this setup requires access to the Adobe Developer Console and to **[!UICONTROL Admin]** in [!DNL Marketo]. Work with your Adobe contact and your [!DNL Marketo] administrator to complete the four parts below.
+>The **[!UICONTROL Send to Marketo Qualifier]** flow step does not require a webhook, endpoint URL, or API credentials. You do not need access to the Adobe Developer Console to use it. If the flow step is unavailable, contact your Marketo administrator.
 
-Setup has four parts:
+## Send leads with a Smart Campaign {#send-leads-with-a-smart-campaign}
 
-* Part A: Create API credentials in the Adobe Developer Console.
-* Part B: Gather your Adobe Marketo Qualifier endpoint and identifiers.
-* Part C: Configure a webhook in [!DNL Marketo Engage].
-* Part D: Add the webhook to a trigger Smart Campaign.
+Use an existing Smart Campaign or create one for the leads and activities you want to send.
 
-After setup is complete, users see and filter this activity on **[!UICONTROL Prospects]** > **[!UICONTROL Marketing Highlights]**.
+1. In Marketo Engage, open a Smart Campaign, or select **[!UICONTROL Marketing Activities]** > **[!UICONTROL New]** > **[!UICONTROL Smart Campaign]** to create one.
+1. On the **[!UICONTROL Smart List]** tab, define which leads qualify.
 
-## Part A: Create API credentials {#part-a-create-api-credentials}
+   * For a trigger campaign, add triggers for the activities you want to send, such as **[!UICONTROL Visits Web Page]**, **[!UICONTROL Clicks Link on Web Page]**, or **[!UICONTROL Clicks Link in Email]**.
+   * For a batch campaign, add filters for the leads you want to send.
+
+1. On the **[!UICONTROL Flow]** tab, add the **[!UICONTROL Send to Marketo Qualifier]** flow step.
+1. Activate the trigger campaign, or run or schedule the batch campaign.
+1. In Marketo Qualifier, open **[!UICONTROL Prospects]** > **[!UICONTROL Marketing Highlights]** to review the leads and their activity.
+
+   The activity shows how a lead arrived, for example **[!UICONTROL Added from Batch Campaign]**.
+
+Leads that match an Outbound Workflow's targeting criteria are recommended only to their CRM owner. To review recommendations, open **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**. See [Get recommendations from Marketing Highlights](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) and [Agent suggestions](tasks.md#agent-suggestions).
+
+## Existing webhook setups {#existing-webhook-setups}
+
+The following instructions describe the earlier webhook setup. They are not required for the **[!UICONTROL Send to Marketo Qualifier]** flow step. If your organization already uses a webhook, work with your Marketo administrator and Adobe contact before changing that setup.
+
++++Webhook setup instructions
+
+These instructions require access to the Adobe Developer Console and to **[!UICONTROL Admin]** in Marketo Engage.
+
+### Part A: Create API credentials {#part-a-create-api-credentials}
 
 These credentials let [!DNL Marketo] authenticate securely to Marketo Qualifier.
 
@@ -62,7 +95,7 @@ To create the credentials:
 >
 >Keep the Client Secret private. Treat it like a password, and do not send it by email. Use your organization's approved secure channel to share it with whoever configures the webhook.
 
-## Part B: Gather your endpoint and identifiers {#part-b-gather-your-endpoint-and-identifiers}
+### Part B: Gather your endpoint and identifiers {#part-b-gather-your-endpoint-and-identifiers}
 
 You need three values for [Part C](#part-c-configure-the-marketo-webhook):
 
@@ -80,7 +113,7 @@ You need three values for [Part C](#part-c-configure-the-marketo-webhook):
 
 If you are unsure of your region, imsOrg ID, or sandbox name, your Adobe contact can confirm them.
 
-## Part C: Configure the Marketo webhook {#part-c-configure-the-marketo-webhook}
+### Part C: Configure the Marketo webhook {#part-c-configure-the-marketo-webhook}
 
 To create the webhook:
 
@@ -167,7 +200,7 @@ To create the webhook:
 
 1. Select **[!UICONTROL Save]**.
 
-## Part D: Add the webhook to a trigger Smart Campaign {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
+### Part D: Add the webhook to a trigger Smart Campaign {#part-d-add-the-webhook-to-a-trigger-smart-campaign}
 
 Add a **[!UICONTROL Call Webhook]** flow step to a trigger Smart Campaign, either an existing one or a new one. The Smart List triggers on that campaign decide which activities are sent to Marketo Qualifier.
 
@@ -179,6 +212,8 @@ To add the webhook:
 1. Activate the Smart Campaign.
 
 Activity from that Smart Campaign now flows into Marketo Qualifier. Representatives see and filter this activity on **[!UICONTROL Prospects]** > **[!UICONTROL Marketing Highlights]**.
+
++++
 
 >[!MORELIKETHIS]
 >
