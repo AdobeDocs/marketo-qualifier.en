@@ -32,7 +32,7 @@ topic_v2:
 
 Use **[!UICONTROL Admin Settings]** to configure CRM integrations, manage the Knowledge Center, and configure email opt-out.
 
-[!DNL Adobe Marketo Qualifier] connects to Salesforce or Microsoft Dynamics 365. The connection gives the Account Qualification Agent (AQA) a consistent view of leads, accounts, contacts, activities, and owners. Marketo Qualifier can also write outreach activities and opt-out status back to the CRM and synchronize outreach activities to Marketo.
+[!DNL Adobe Marketo Qualifier] It connects to Salesforce or Microsoft Dynamics 365. The connection gives the Account Qualification Agent (AQA) a consistent view of leads, accounts, contacts, activities, and owners. Marketo Qualifier can also write outreach activities and opt-out status back to the CRM and synchronize outreach activities to Marketo.
 
 To configure CRM connections, field mapping, and activity synchronization, go to **[!UICONTROL Administration]** > **[!UICONTROL Admin Settings]** > **[!UICONTROL CRM connections]**. Standard users can use the configured CRM data and filters but cannot change these settings. To connect a CRM for the first time, see [Get started](getting-started.md#connect-your-crm).
 
@@ -67,7 +67,7 @@ Marketo Qualifier reads users, contacts, owner mappings, leads, accounts, opport
 
 >[!NOTE]
 >
->The credential steps in [Get started](getting-started.md#connect-your-crm) describe read access to CRM objects. If you turn on activity sync or opt-out write-back, work with your CRM administrator to grant the corresponding write access required by your CRM configuration.
+>The credential steps in [Get started](getting-started.md#connect-your-crm) describe read access to CRM objects. To grant the corresponding write access required by your CRM configuration, work with your CRM administrator if you turn on activity sync or opt-out write-back.
 
 ## Map CRM fields (inbound mapping)
 
@@ -75,7 +75,7 @@ After the CRM is connected, select **[!UICONTROL Manage]** for the connection an
 
 1. Select **[!UICONTROL Add section]**.
 1. Enter a section name and description.
-1. Select an entity type. **[!UICONTROL Prospects]** is selected by default. **[!UICONTROL Contacts]**, **[!UICONTROL Accounts]**, and **[!UICONTROL Opportunities]** are also available.
+1. Select an entity type. The system selects **[!UICONTROL Prospects]** by default. **[!UICONTROL Contacts]**, **[!UICONTROL Accounts]**, and **[!UICONTROL Opportunities]** are also available.
 1. To import CRM fields, select the fields.
 
    Each field row displays its **[!UICONTROL Display name]**, **[!UICONTROL Field name]**, and **[!UICONTROL Data type]**.
@@ -93,13 +93,13 @@ Mapped fields appear in the corresponding areas of Marketo Qualifier:
 * Account fields appear on the **[!UICONTROL Account]** tab. In a section with the **[!UICONTROL Accounts]** entity type, make fields filterable so that representatives can filter contacts by their associated account's attributes, such as industry, region, or account type.
 * Opportunity fields appear in the **[!UICONTROL Account Opportunity]** section. Filterable opportunity fields also appear as their own columns in **[!UICONTROL My Opportunity Contacts]**, with labels such as **[!UICONTROL Stage (Opportunity)]** to distinguish them from contact fields.
 
-Fields that link to another CRM record show the linked record's name in prospect lists, on prospect pages, and in CRM personalization tokens in emails.
+Fields linking to another CRM record show the linked record's name in prospect lists, on prospect pages, and in email personalization tokens.
 
 Account-field filtering is available for Salesforce and Microsoft Dynamics 365. Representatives can combine filterable account, contact, and opportunity fields to find contacts and define Outbound Workflow targeting criteria.
 
 ## Configure activity sync (outbound mapping)
 
-Activity sync writes email activities and sales follow-up from Outbound Workflows to the matching person in [!DNL Marketo Engage]. In addition to emails sent, opened, clicked, and replied to, it records **[!UICONTROL Sales Meeting Booked]** when a prospect books through a representative's booking link, **[!UICONTROL Sales LinkedIn Activity]** when a representative completes a LinkedIn InMail task, and **[!UICONTROL Sales Phone Call]** when a representative completes a phone call task.
+Activity sync writes email activities and sales follow-up from Outbound Workflows to the matching person in [!DNL Marketo Engage]. Beyond tracking email engagement, it records **[!UICONTROL Sales Meeting Booked]**, **[!UICONTROL Sales LinkedIn Activity]**, and **[!UICONTROL Sales Phone Call]** when representatives complete those tasks.
 
 The activities include the Outbound Workflow name, representative, and meeting or task details. Marketers can use them in Smart Lists, campaigns, scoring, and reports. They are recorded automatically in the background and are available in North America, EMEA, and Australia. For activity details and a Smart List example, see [Configure activity sync](integrations.md#configure-activity-sync-outbound-mapping).
 
@@ -111,7 +111,7 @@ When activity sync is off, Marketo Qualifier continues to use inbound CRM data b
 
 ## Configure CRM Sync Rules
 
-Marketo Qualifier can write lead status updates back to Salesforce and Microsoft Dynamics automatically as a prospect moves through an Outbound Workflow, so representatives no longer update the CRM by hand.
+Marketo Qualifier can write lead status updates back to Salesforce and Microsoft Dynamics automatically as a prospect moves through an Outbound Workflow, so representatives no longer update the CRM manually.
 
 ### What CRM Sync Rules do
 
@@ -123,7 +123,7 @@ Updates fire on these Outbound Workflow moments:
 * Removed by a representative or workflow completed with no reply
 * Opted out or email bounced
 
-Field values can be personalized with dynamic tokens so that the CRM update reflects the prospect's actual journey rather than a static value. Tokens are available for details such as the representative's name, the Outbound Workflow name, and the meeting date and time.
+Field values can be personalized with dynamic tokens so that the CRM update reflects the prospect's actual journey rather than a static value. Tokens provide details like the representative's name, Outbound Workflow name, and meeting date and time.
 
 Only CRM-compatible values are written, one failed field does not block the others, and temporary issues retry automatically. Every update is tracked so that you can see what synced and what needs attention.
 
@@ -135,7 +135,7 @@ To set up CRM Sync Rules:
 1. Select **[!UICONTROL Manage]** for the connected CRM, then select **[!UICONTROL Sync Rules]**.
 1. Choose the target CRM entity and fields, map them to the workflow moments above, and turn on the toggle.
 
-With CRM Sync Rules configured, sales teams see accurate, and up-to-date status across leads, contacts, accounts, and opportunities at every stage, with less data lag and manual work.
+With CRM Sync Rules configured, sales teams see accurate, up-to-date status for leads, contacts, accounts, and opportunities, reducing data lag and manual work.
 
 ## Build a Knowledge Center playbook {#knowledge-center}
 
@@ -159,7 +159,7 @@ Each uploaded document also displays its processing status, such as **[!UICONTRO
 When the playbook is ready, representatives can use it in two places:
 
 * **Outbound email prompts**—In a touchpoint prompt, name the document and describe the context to use. For example, enter `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`. See [Configure touchpoints](outbound-workflows.md#step-3-generate-and-review-touchpoints).
-* **AI Chat**: Refer to the Knowledge Center in your question. For example, enter `From the Knowledge Center, help me position our security solution for ABC Corp before tomorrow's call`. See [AI Chat](ai-assistant.md).
+* **AI Chat**: Refer to the Knowledge Center in your question. For example, enter `From the Knowledge Center, help me position the security solution for ABC Corp before tomorrow's call`. See [AI Chat](ai-assistant.md).
 
 In both cases, the generated content reflects the messaging in your playbook rather than generic research.
 
@@ -167,12 +167,12 @@ In both cases, the generated content reflects the messaging in your playbook rat
 
 1. In the left navigation, expand **[!UICONTROL Administration]** and select **[!UICONTROL Admin Settings]**.
 1. Select **[!UICONTROL Email settings]** under **[!UICONTROL Compliance]**.
-1. Turn on **[!UICONTROL Include opt-out link in every email]** to append an unsubscribe footer to outbound emails.
-1. In **[!UICONTROL Opt-out message template]**, enter the footer text. Include the `{opt_out_link}` token where the unsubscribe link should appear.
+1. To append an unsubscribe footer to outbound emails, turn on **[!UICONTROL Include opt-out link in every email]**.
+1. In **[!UICONTROL Opt-out message template]**, enter the footer text. Include the `{opt_out_link}` token where the unsubscribe link appears.
 
 The settings save automatically.
 
-When a prospect selects the link, Marketo Qualifier stops sending emails to that prospect and synchronizes the opt-out status to the connected CRM. Marketo Qualifier also recognizes clear opt-out requests in a prospect's email reply, such as "please stop emailing me" or "unsubscribe," and marks the prospect as opted out automatically. The same **[!UICONTROL Opted out]** status and badge apply, and no further touchpoints are sent. No additional setup is needed. Replies that do not clearly ask to stop, such as "not right now," are not treated as opt-outs. See [Opt-out requests in replies](outbound-workflows.md#opt-out-requests-in-replies).
+When a prospect selects the link, Marketo Qualifier stops sending emails to that prospect and synchronizes the opt-out status to the connected CRM. Marketo Qualifier recognizes opt-out requests in a prospect's email reply, such as "please stop emailing me" or "unsubscribe," and marks the prospect as opted out. The same **[!UICONTROL Opted out]** status and badge apply, and no further touchpoints are sent. No additional setup is needed. Replies that do not clearly ask to stop, such as "not right now," are not treated as opt-outs. See [Opt-out requests in replies](outbound-workflows.md#opt-out-requests-in-replies).
 
 ## Reference: sample API parameters
 

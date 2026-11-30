@@ -60,9 +60,9 @@ Use AI Chat for these types of tasks:
 
 ## Ask AI Chat across your connected data
 
-AI Chat can answer questions across your [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer], and company intelligence data. Ask a question in plain language to look up information or retrieve context. These connected-data lookups read and report on your data; they do not create, edit, or launch programs or campaigns.
+AI Chat can answer questions across your [!DNL Marketo Qualifier], CRM, [!DNL Marketo], [!DNL Marketo Optimizer], and company intelligence data. Ask a question to look up information or retrieve context. These connected-data lookups read and report on your data; they do not create, edit, or launch programs or campaigns.
 
-Here are some sample prompts. The more specific you are in your prompt, the more focused the results are.
+Here are some sample prompts. The more specific your prompt, the more focused the results.
 
 Prospects and accounts:
 
@@ -109,10 +109,10 @@ Company intelligence:
 ### Current scope and limits
 
 * Connected-data lookups read and report on your data. They do not create a program, launch a campaign, or edit a CRM record.
-* In [Smart audience (Beta)](smart-audience.md), chat supports actions on the audience list, including saving a list, adding information columns, filtering and prioritizing accounts and leads, and adding selected leads to an existing Outbound Workflow. This does not write to the CRM or replace email review and approval.
+* In [Smart audience (Beta)](smart-audience.md), chat supports actions on the audience list, such as saving, filtering, and adding leads to an existing Outbound Workflow. This action does not write to the CRM or replace email review and approval.
 * AI Chat looks up information; it is not a reporting tool. It does not build [!DNL Marketo]-style analytics or trends over time, such as email health for the quarter or a list of leads created in the last 10 days. Use native [!DNL Marketo] reporting for these tasks.
 
-## Ground answers in your playbook
+## Base answers on your playbook
 
 To use your [Knowledge Center](admin-settings.md#knowledge-center) playbook, refer to the Knowledge Center in your question. For example:
 

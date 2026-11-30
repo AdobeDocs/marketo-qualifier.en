@@ -29,10 +29,10 @@ Send leads from [!DNL Adobe Marketo Engage] to [!DNL Adobe Marketo Qualifier] by
 
 The flow step works with both types of Smart Campaign:
 
-* **Trigger campaigns** send engagement as it happens, such as email opens and clicks, link clicks, form fills, and web page visits.
+* **Trigger campaigns** send engagement as it happens, such as email opens, link clicks, form fills, or web page visits.
 * **Batch campaigns** send the qualifying leads each time the campaign runs.
 
-When a lead matches an Outbound Workflow's targeting criteria, Marketo Qualifier recommends the lead to its owner in your connected CRM. The owning representative reviews and approves the lead before enrollment and outreach. Leads are not enrolled automatically.
+When a lead matches an Outbound Workflow's targeting criteria, Marketo Qualifier recommends the lead to its owner in your connected CRM. The assigned representative reviews and approves the lead before enrollment and outreach. Leads are not enrolled automatically.
 
 Marketing Highlights is available in all production regions: North America, EMEA, and Australia.
 
@@ -41,11 +41,11 @@ Marketing Highlights is available in all production regions: North America, EMEA
 Confirm these prerequisites before adding the flow step:
 
 * A Marketo administrator has turned on **[!UICONTROL Send to Marketo Qualifier]** for your Marketo Engage instance in **[!UICONTROL Admin]**.
-* Marketo Qualifier is [connected to Salesforce or Microsoft Dynamics 365](getting-started.md#connect-your-crm), so each lead can be matched to its CRM owner.
+* Marketo Qualifier is [connected to Salesforce or Microsoft Dynamics 365](getting-started.md#connect-your-crm), so each lead can be matched to the CRM owner.
 
 >[!IMPORTANT]
 >
->The **[!UICONTROL Send to Marketo Qualifier]** flow step does not require a webhook, endpoint URL, or API credentials. You do not need access to the Adobe Developer Console to use it. If the flow step is unavailable, contact your Marketo administrator.
+>The **[!UICONTROL Send to Marketo Qualifier]** flow step does not require a webhook, endpoint URL, or API credentials. To use it, you do not need access to the Adobe Developer Console. If the flow step is unavailable, contact your Marketo administrator.
 
 ## Send leads with a Smart Campaign {#send-leads-with-a-smart-campaign}
 
@@ -61,9 +61,9 @@ Use an existing Smart Campaign or create one for the leads and activities you wa
 1. Activate the trigger campaign, or run or schedule the batch campaign.
 1. In Marketo Qualifier, open **[!UICONTROL Prospects]** > **[!UICONTROL Marketing Highlights]** to review the leads and their activity.
 
-   The activity shows how a lead arrived, for example **[!UICONTROL Added from Batch Campaign]**.
+   The activity shows how a lead arrived; for example, **[!UICONTROL Added from Batch Campaign]**.
 
-Leads that match an Outbound Workflow's targeting criteria are recommended only to their CRM owner. To review recommendations, open **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**. See [Get recommendations from Marketing Highlights](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) and [Agent suggestions](tasks.md#agent-suggestions).
+Leads that match an Outbound Workflow's targeting criteria are recommended only to the CRM owner. To review recommendations, open **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**. See [Get recommendations from Marketing Highlights](outbound-workflows.md#automatically-enroll-prospects-from-marketing-highlights) and [Agent suggestions](tasks.md#agent-suggestions).
 
 ## Existing webhook setups {#existing-webhook-setups}
 
@@ -85,7 +85,7 @@ To create the credentials:
 1. Select **[!UICONTROL Add API]**, select **[!UICONTROL Experience Platform API]**, then select **[!UICONTROL Next]**.
 1. Choose **[!UICONTROL OAuth Server-to-Server]** as the authentication type, then select **[!UICONTROL Next]**.
 
-   **[!UICONTROL OAuth Server-to-Server]** lets [!DNL Marketo] call the Marketo Qualifier API directly from its server, without requiring a person to sign in.
+   **[!UICONTROL OAuth Server-to-Server]** Allow [!DNL Marketo] to call the Marketo Qualifier API directly from its server, without requiring a person to sign in.
 
 1. Enter a credential name of 45 characters or fewer, such as `Marketo Qualifier Marketing Highlights Creds`.
 1. To associate the product profile, select it, then select **[!UICONTROL Save configured API]**.
@@ -93,7 +93,7 @@ To create the credentials:
 
 >[!WARNING]
 >
->Keep the Client Secret private. Treat it like a password, and do not send it by email. Use your organization's approved secure channel to share it with whoever configures the webhook.
+>Keep the Client Secret private. Treat it as a password, and do not send it by email. Use your organization's approved secure channel to share it with whoever configures the webhook.
 
 ### Part B: Gather your endpoint and identifiers {#part-b-gather-your-endpoint-and-identifiers}
 

@@ -54,12 +54,12 @@ The following sections explain how to create an Outbound Workflow, review genera
 
 ## Create an Outbound Workflow
 
-The compact configuration experience organizes workflow setup around the goal, targeting, touchpoints, and settings. Use the section navigation to move between them. After you save the workflow, add prospects to generate their emails.
+The compact configuration experience organizes workflow setup around the goal, targeting, touchpoints, and settings. Use the section navigation to move between them. To generate emails, save the workflow and add prospects.
 
 1. In the left navigation, select **[!UICONTROL Outbound Workflows]**.
 1. On the **[!UICONTROL Browse]** tab, select **[!UICONTROL + Create Outbound Workflow]** in the upper-right corner.
 
-Administrators can assign the Outbound Workflow to a teammate instead of themselves. Before launching the workflow, select **[!UICONTROL Assign User]** from the dropdown and choose the teammate.
+Administrators can assign the Outbound Workflow to a teammate instead of the administrator. Before launching the workflow, select **[!UICONTROL Assign User]** from the dropdown and choose the assigned user.
 
 ### Define your goal {#step-1-define-your-goal}
 
@@ -72,13 +72,13 @@ The goal defines the intended outcome and guides targeting, cadence, and email g
 
 State a specific outcome in the goal. For example, enter `Book a 15-minute discovery call with marketing leaders evaluating campaign automation` instead of `Promote campaign automation`.
 
-The AI preserves requirements in the goal exactly in the generated touchpoints. Include exact sentences, required opening or closing lines, named sessions and dates, or a specific structure when the generated content must preserve them.
+The AI preserves goal requirements exactly in the generated touchpoints. Include exact sentences, required opening or closing lines, named sessions and dates, or a specific structure when the generated content must preserve them.
 
 ### Configure targeting filters {#step-2-configure-targeting-filters}
 
 Targeting filters define which prospects are eligible. When you add prospects later, only those prospects who match these filters appear in the selection list.
 
-Describe the CRM leads or contacts you want to reach in plain language. For example, enter `Contacts with open opportunities closing in the next 30 days`, or use a built-in example prompt to get started. [!DNL Adobe Marketo Qualifier] converts the description into filters that you can review and edit before saving. If part of the description cannot be converted into a filter, it is flagged so that you can review the condition rather than unknowingly leave it out.
+Describe the CRM leads or contacts you want to reach in plain language. For example, enter `Contacts with open opportunities closing in the next 30 days`, or use a built-in example prompt. [!DNL Adobe Marketo Qualifier] converts the description into filters that you can review and edit before saving. If part of the description cannot be converted into a filter, it is flagged so that you can review the condition rather than unknowingly leave it out.
 
 The filter builder uses the same experience as [Marketing Highlights filters](prospects.md#filter-by-marketing-highlights) on the Prospects page. Use it to add, edit, or clear conditions.
 
@@ -90,7 +90,7 @@ The filter builder uses the same experience as [Marketing Highlights filters](pr
 
 Targeting can use activity type, score, rating, and other available attributes. Combine criteria with [!DNL AND] or [!DNL OR], and use operators such as equals, contains, greater than, less than, and between.
 
-Every filter from the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists can be used in targeting, including account fields, opportunity fields, linked-record and number fields, Outbound Workflow status, and contact categories such as **[!UICONTROL My Opportunity Contacts]**. Administrators choose which CRM fields are filterable in [inbound mapping](integrations.md#map-crm-fields-inbound-mapping).
+Every filter from the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists can be used in targeting, including account, opportunity, linked-record, and number fields, workflow status, and contact categories. Administrators choose which CRM fields are filterable in [inbound mapping](integrations.md#map-crm-fields-inbound-mapping).
 
 All targeting filters are saved with the workflow and applied automatically when you add prospects. [Agent suggestions](tasks.md#agent-suggestions) use the same full set of filters, so recommended prospects match your targeting criteria.
 
@@ -98,15 +98,15 @@ All targeting filters are saved with the workflow and applied automatically when
 
 An Outbound Workflow can evaluate leads and activity from Marketing Highlights against its targeting criteria. Send leads from a trigger or batch Smart Campaign with the **[!UICONTROL Send to Marketo Qualifier]** flow step in [!DNL Marketo Engage]. See [Set up Marketing Highlights](marketing-highlights-setup.md).
 
-When the criteria match, [!DNL Marketo Qualifier] resolves the lead's owner from Salesforce or Microsoft Dynamics 365 and recommends the lead only to that representative. Leads are not enrolled automatically.
+When the criteria match, [!DNL Marketo Qualifier] resolves the lead's owner from Salesforce or Microsoft Dynamics 365 and recommends the lead only to the assigned representative. Leads are not enrolled automatically.
 
 Recommendations follow this sequence:
 
-1. A representative defines the workflow's targeting criteria.
+1. The representative defines the workflow's targeting criteria.
 1. A lead arrives in Marketing Highlights from a Marketo Engage Smart Campaign.
 1. Marketo Qualifier matches the lead to its CRM owner and evaluates the lead and activity against the owner's eligible workflows.
-1. When the criteria match, the owner receives a recommendation in **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**.
-1. The owner reviews the recommended prospect and generated emails, then [approves and enrolls the prospect](#approve-and-enroll-prospects) before outreach begins.
+1. When the criteria match, the assigned owner receives a recommendation in **[!UICONTROL Tasks]** > **[!UICONTROL Agent suggestions]**.
+1. The assigned owner reviews the recommended prospect and generated emails, then [approves and enrolls the prospect](#approve-and-enroll-prospects) before outreach begins.
 
 If another representative is already contacting the prospect, [!DNL Marketo Qualifier] displays a warning before duplicate outreach starts.
 
@@ -118,9 +118,9 @@ The touchpoints use a sequence layout that makes the order of steps easy to scan
 
 ![Touchpoints](assets/create-workflow-touchpoints.png){width="800" zoomable="yes"}
 
-To read its prompt, expand an email touchpoint. The prompt guides the AI as it writes each prospect's email, including tone, length, focus, and call to action.
+To read its prompt, expand an email touchpoint. The prompt guides the AI as it writes each prospect's email, including tone, length, focus, and CTA.
 
-To insert a field in the email subject or body, select **[!UICONTROL Personalize]** in the email editor. CRM and Marketo tokens fill in each prospect's values, with optional fallback text when a value is missing.
+To insert a field in the email subject or body, select **[!UICONTROL Personalize]** in the email editor. CRM and Marketo tokens fill in prospect values, with optional fallback text for missing values.
 
 For leads, contact and account tokens use the lead's linked records. For example, use a contact job title token to personalize a lead's email with the linked contact's role. The token picker identifies the source object so that you can distinguish lead, contact, and account fields with the same name.
 
@@ -160,7 +160,7 @@ The **[!UICONTROL Settings]** section controls how the Outbound Workflow runs.
 1. Select the days of the week when emails can send. To avoid weekend sends, select only the weekdays instead of using a separate **[!UICONTROL Skip Weekends]** setting.
 1. Choose whether to send during each prospect's most active hours.
 1. To stop follow-up touchpoints automatically once a prospect books a meeting, turn on **[!UICONTROL Meeting Booking Pause]**.
-1. Choose whether to use each prospect's time zone or the Outbound Workflow **[!UICONTROL Timezone]** for send timing. If you use the Outbound Workflow time zone, confirm that it matches your audience.
+1. Choose whether to use each prospect's time zone or the Outbound Workflow **[!UICONTROL Time zone]** for send timing. If you use the Outbound Workflow time zone, confirm that it matches your audience.
 1. Under **[!UICONTROL Permissions]**, keep **[!UICONTROL Private]** (the default) or select **[!UICONTROL Shared with everyone]**. For details, see [Share an Outbound Workflow](#share-an-outbound-workflow).
 1. Select **[!UICONTROL Save and add prospects]** to open the prospect selection view.
 
@@ -193,7 +193,7 @@ For each prospect, the AI combines the touchpoint prompt with person and account
 
 Generated emails use any additional data saved against a prospect, including [custom fields imported with the prospect](prospects.md#build-your-prospect-list), so drafts are more relevant. There is no fixed list of supported fields, and new or custom fields work without extra setup. The AI uses this data when it is relevant; if a prospect has no extra data, email generation works as before.
 
-Emails can also be generated in the prospect's language, with correct greetings, natural phrasing, and appropriate business tone. Supported languages include French, German, Spanish, and more.
+Emails can also be generated in the prospect's language, with correct greetings, natural phrasing, and business tone. Supported languages include French, German, Spanish, and more.
 
 ## Review and refine generated emails
 
@@ -204,7 +204,7 @@ Before a draft appears for review, [!DNL Marketo Qualifier] checks it against qu
 * The email body contains only the message for the prospect, without internal notes, reasoning, or source references.
 * A meeting request appears only when your calendar is connected in [Profile settings](profile-settings.md#calendar-configuration) and the touchpoint prompt asks for a meeting request.
 * Bulleted lists are formatted correctly.
-* The email avoids common AI-sounding patterns, including em dashes, lists of three used for rhythm, "not just X, but Y" phrasing, and overused cliches.
+* The email avoids AI-sounding patterns, including em dashes, lists of three, "not just X, but Y" phrasing, and cliches.
 
 You still review, edit, and approve every email before it is sent. Reasoning, direct edits, and **[!UICONTROL Generate with AI]** work as before.
 
@@ -217,7 +217,7 @@ You still review, edit, and approve every email before it is sent. Reasoning, di
 
 ### Read the AI reasoning
 
-For each generated email, **[!UICONTROL Reasoning]** explains how the AI crafted that message, including signals, attributes, and sources that shaped the content and call to action. Review this information and validate personalization before you approve.
+For each generated email, **[!UICONTROL Reasoning]** explains how the AI crafted that message, including signals, attributes, and sources. Review this information and validate personalization before you approve.
 
 ### Edit emails directly
 
@@ -266,18 +266,18 @@ Each Outbound Workflow has a **[!UICONTROL Permissions]** setting. Outbound Work
 >
 >Sharing is permanent. After an Outbound Workflow is set to **[!UICONTROL Shared with everyone]**, it cannot be changed back to **[!UICONTROL Private]**.
 
-On a shared Outbound Workflow, teammates can enroll their own prospects. Each person can manage or pause only the prospects that they enrolled, including when using bulk actions. The Outbound Workflow owner alone can edit plan-level settings, such as the send window and time zone. These settings are read-only for teammates. To change touchpoints on a running Outbound Workflow, duplicate it and edit the copy.
+On a shared Outbound Workflow, teammates can enroll their own prospects. Each person can manage or pause only the prospects that they enrolled, including when using bulk actions. The Outbound Workflow owner alone can edit plan-level settings, such as the send window and time zone. These settings are read-only for other users. To change touchpoints on a running Outbound Workflow, duplicate it and edit the copy.
 
-When you enroll prospects in a shared Outbound Workflow, choose whether email is sent as the workflow owner or as each lead's assigned representative.
+When you enroll prospects in a shared Outbound Workflow, choose whether email is sent as the workflow administrator or as each lead's assigned representative.
 
 Use these filters to keep shared Outbound Workflows and results focused:
 
-* On **[!UICONTROL Engaged Prospects]** and **[!UICONTROL Performance]**, use **[!UICONTROL Enrolled by]** to filter prospects by the person who enrolled them. The filter defaults to prospects that you enrolled.
+* On **[!UICONTROL Engaged Prospects]** and **[!UICONTROL Performance]**, use **[!UICONTROL Enrolled by]** to filter prospects by the user who enrolled them. The filter defaults to prospects that you enrolled.
 * On the **[!UICONTROL Browse]** tab, use the sharing filter to select **[!UICONTROL Shared by me]**, **[!UICONTROL Shared with me]**, **[!UICONTROL Private]**, or **[!UICONTROL All]**.
 
 ## Review and send AI draft replies
 
-When a prospect replies to an Outbound Workflow email, you can review, edit, and send an AI draft reply directly from the workflow's **[!UICONTROL Engaged Prospects]** view without switching to Tasks. For how the draft uses conversation context and which messages need a personal response, see [Reply to a prospect with an agent suggestion](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
+When a prospect replies to an Outbound Workflow email, you can review, edit, and send an AI draft reply from the workflow's **[!UICONTROL Engaged Prospects]** view without switching to Tasks. For how the draft uses conversation context and which messages need a personal response, see [Reply to a prospect with an agent suggestion](tasks.md#reply-to-a-prospect-with-an-agent-suggestion).
 
 1. Open the Outbound Workflow and select **[!UICONTROL Engaged Prospects]**.
 1. Select the **[!UICONTROL AI draft reply to review]** tag next to a prospect.
@@ -292,18 +292,18 @@ When a prospect replies to an Outbound Workflow email, you can review, edit, and
 
 To open the full email conversation, select **[!UICONTROL View thread]**.
 
-Each draft shows its status: **[!UICONTROL Pending review]**, **[!UICONTROL Sent]**, **[!UICONTROL Rejected]**, or **[!UICONTROL Cancelled]**. Only the prospect's owner can approve or reject a draft. If a draft cannot be acted on, the buttons are unavailable and a message explains why.
+Each draft shows its status: **[!UICONTROL Pending review]**, **[!UICONTROL Sent]**, **[!UICONTROL Rejected]**, or **[!UICONTROL Cancelled]**. Only the prospect's assigned owner can approve or reject a draft. If a draft cannot be acted on, the buttons are unavailable and a message explains why.
 
 ## Out-of-office reply handling
 
 When a prospect replies with an out-of-office message, the Outbound Workflow handles it automatically.
 
 * **Automatic resume**: On by default. If the out-of-office reply includes a return date, the Outbound Workflow resumes the cadence on that date. If no return date is given, the Outbound Workflow resumes after a resume-after buffer that your team can configure.
-* **Manual options**: A rep can still select **[!UICONTROL Resume now]** or schedule a specific resume date. See [Manage existing Outbound Workflows](#manage-existing-outbound-workflows).
+* **Manual options**: A representative can still select **[!UICONTROL Resume now]** or schedule a specific resume date. See [Manage existing Outbound Workflows](#manage-existing-outbound-workflows).
 
 ### Opt-out requests in replies
 
-When a prospect replies with a clear request to stop receiving email, such as "please stop emailing me," "unsubscribe," "remove me from this list," or "take me off your list," [!DNL Marketo Qualifier] automatically marks the prospect as opted out. This is the same **[!UICONTROL Opted out]** status and badge as selecting the opt-out link, and no further touchpoints are sent. Any configured CRM status update works as it does for an opt-out link.
+When a prospect requests to stop receiving email, [!DNL Marketo Qualifier] automatically marks the prospect as opted out. This status is the same **[!UICONTROL Opted out]** status and badge as selecting the opt-out link, and no further touchpoints are sent. Any configured CRM status update works as it does for an opt-out link.
 
 Only clear requests count. For example, "I'm not the right person" or "not right now" is handled like any other reply, not as an opt-out. No setup is needed; reply opt-outs work alongside the opt-out link configured in [Admin Settings](admin-settings.md#configure-global-email-opt-out).
 

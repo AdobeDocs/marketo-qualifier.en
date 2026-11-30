@@ -32,12 +32,12 @@ topic_v2:
 
 To view the leads and contacts that you can access, select **[!UICONTROL Prospects]** in the left navigation. Use the list to review each prospect's status and latest activity.
 
-CRM fields that link to another record, such as Owner, Created By, Campaign, or Parent Account, show the linked record's name in prospect lists and on the prospect's page.
+CRM fields linking to records like Owner, Created By, Campaign, or Parent Account show the linked record's name.
 
 ![Prospects table displaying lead status and last activity for prospect management](./assets/prospects.png){width="800" zoomable="yes"}
 
-* **[!UICONTROL Leads]** Leads assigned to you in the connected CRM, with details from each lead's linked contact when available.
-* **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, with their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.
+* **[!UICONTROL Leads]** Leads assigned to you in the connected CRM, including details from each lead's linked contact when available.
+* **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, including their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.
 * **[!UICONTROL Marketing Highlights]** Prospects sent from Marketo Engage trigger or batch Smart Campaigns, including engagement such as email opens or clicks.
 * **[!UICONTROL People list]** Prospects that you import or add manually.
 
@@ -81,7 +81,7 @@ To add prospects that do not come from your CRM:
 
    * For a CSV import, upload a CSV in the `firstname,email` format.
      First name and email are required. Last name is optional. The CSV template does not include the CRM lead ID column, but you can add the column and its values to the file before import. If the import fails, review the error message for the fields or values to correct, then upload the file again.
-     Map any custom or additional CSV fields, not only the standard ones. Marketo Qualifier saves these values to each prospect and makes them available later, including for [email generation](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+     Map custom or additional CSV fields, not just the standard ones. Marketo Qualifier saves these values to each prospect and makes them available later, including for [email generation](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
    * To add a person manually, enter their details in the form.
 
 1. Select **[!UICONTROL Save]**.
@@ -126,7 +126,7 @@ Marketing Highlights is available in all production regions. To send leads with 
 
 ## Review prospect details
 
-To open a prospect's profile, select the prospect. Review the signals that matter before you reach out:
+To open a prospect's profile, select the prospect. Review the relevant information before you contact the prospect:
 
 * **AI person summary**—An AI-written snapshot of the lead or contact and their recent engagement. Use the summary to understand the person quickly before reviewing individual activities. AI person summaries are available on instances running [!DNL Marketo Optimizer] Prime or Ultimate.
 * **Activity list**—A chronological list that shows the past 90 days of marketing activity.
@@ -137,10 +137,10 @@ To open a prospect's profile, select the prospect. Review the signals that matte
 
 In addition to the standing AI person summary, you can generate meeting prep tailored to a specific upcoming call from the **[!UICONTROL Meeting research]** tab, next to **[!UICONTROL Account research]**.
 
-Meeting prep combines web research about the prospect and their company with evidence from case studies about peer customers who use the product you are selling. Case-study talking points can include measurable customer results. The sources are combined into one brief, with talking points ranked by relevance. Each talking point identifies whether it comes from case studies, web research, or both. If no relevant case-study evidence is available, meeting prep uses web research.
+Meeting prep combines web research about the prospect and their company with evidence from case studies about peer customers who use the product you are selling. Case-study talking points can include measurable customer results. The sources are combined into one brief, ranking talking points by relevance. Each talking point identifies whether it comes from case studies, web research, or both. If no relevant case-study evidence is available, meeting prep uses web research.
 
 * **Goal-based**—If the prospect is enrolled in a running Outbound Workflow, select it. The prep aligns to that Outbound Workflow's goal, such as booking a meeting or re-engaging the prospect.
-* **Custom prompt**—Enter what you want to prepare for, for example `Focus on renewal risk` or `Prepare for a technical deep dive with their IT lead`. The prep matches your prompt. The custom prompt option is available whenever the prospect is not in a running Outbound Workflow.
+* **Custom prompt**—Enter the topic you want to prepare for, for example `Focus on renewal risk` or `Prepare for a technical deep dive with their IT leader`. The prep matches your prompt. The custom prompt option is available whenever the prospect is not in a running Outbound Workflow.
 
 The brief continues to follow the Outbound Workflow goal or custom prompt you choose. How you generate meeting prep does not change.
 
