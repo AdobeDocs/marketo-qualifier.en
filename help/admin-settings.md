@@ -82,7 +82,7 @@ After the CRM is connected, select **[!UICONTROL Manage]** for the connection an
 
 1. Turn on **[!UICONTROL Filterable]** for each prospect, contact, account, or opportunity field that you want to make available as a filter on the **[!UICONTROL Prospects]** list and in [Outbound Workflow targeting](outbound-workflows.md#step-2-configure-targeting-filters).
 
-   Supported types include fields that link to another CRM record, such as Owner, Created By, Campaign, or Parent Account, and number fields, such as No. of Employees. A field cannot be made filterable if its data type does not support filtering or if it is already used in another section.
+   Supported types include fields that link to another CRM record: Owner, Campaign, or Parent Account, or numeric fields, such as No. of Employees. A field is filterable if its data type supports filtering or if it is already used in another section.
 
 1. Preview the section and select **[!UICONTROL Add]**.
 
@@ -135,7 +135,7 @@ To set up CRM Sync Rules:
 1. Select **[!UICONTROL Manage]** for the connected CRM, then select **[!UICONTROL Sync Rules]**.
 1. Choose the target CRM entity and fields, map them to the workflow moments above, and turn on the toggle.
 
-With CRM Sync Rules configured, sales teams see accurate, personalized, up-to-date status across leads, contacts, accounts, and opportunities at every stage, with less data lag and manual work.
+With CRM Sync Rules configured, sales teams see accurate, and up-to-date status across leads, contacts, accounts, and opportunities at every stage, with less data lag and manual work.
 
 ## Build a Knowledge Center playbook {#knowledge-center}
 
