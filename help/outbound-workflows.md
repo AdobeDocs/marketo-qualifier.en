@@ -90,7 +90,7 @@ The filter builder uses the same experience as [Marketing Highlights filters](pr
 
 Targeting can use activity type, score, rating, and other available attributes. Combine criteria with [!DNL AND] or [!DNL OR], and use operators such as equals, contains, greater than, less than, and between.
 
-Every filter from the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists can be used in targeting, including account fields, opportunity fields, Outbound Workflow status, and contact categories such as **[!UICONTROL My Opportunity Contacts]**. Administrators choose which CRM fields are filterable in [inbound mapping](integrations.md#map-crm-fields-inbound-mapping).
+Every filter from the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists can be used in targeting, including account fields, opportunity fields, linked-record and number fields, Outbound Workflow status, and contact categories such as **[!UICONTROL My Opportunity Contacts]**. Administrators choose which CRM fields are filterable in [inbound mapping](integrations.md#map-crm-fields-inbound-mapping).
 
 All targeting filters are saved with the workflow and applied automatically when you add prospects. [Agent suggestions](tasks.md#agent-suggestions) use the same full set of filters, so recommended prospects match your targeting criteria.
 
@@ -120,7 +120,13 @@ The touchpoints use a sequence layout that makes the order of steps easy to scan
 
 To read its prompt, expand an email touchpoint. The prompt guides the AI as it writes each prospect's email, including tone, length, focus, and call to action.
 
-Typing a forward slash `/` brings up the list of defined tokens you can use to personalize the email.
+To insert a field in the email subject or body, select **[!UICONTROL Personalize]** in the email editor. CRM and Marketo tokens fill in each prospect's values, with optional fallback text when a value is missing.
+
+For leads, contact and account tokens use the lead's linked records. For example, use a contact job title token to personalize a lead's email with the linked contact's role. The token picker identifies the source object so that you can distinguish lead, contact, and account fields with the same name.
+
+CRM tokens for fields that link to another record insert that record's name, such as the campaign name, rather than its ID.
+
+To insert your booking link, select **[!UICONTROL Meeting booking]** and enter the link text. Leave the text empty to show **[!UICONTROL Book a meeting]**. See [Meeting booking](#meeting-booking).
 
 #### Regenerate the cadence
 
@@ -174,6 +180,11 @@ You can also add leads to an existing Outbound Workflow from a [Smart audience (
 
 1. Adjust filters here if you need to expand or narrow the list.
 1. Select prospects using the checkboxes.
+
+   Use the select-all checkbox to select prospects in bulk. To select a range, select one prospect, then hold Shift and select another to include the eligible prospects between them in the current list order.
+
+   Check the selected count before continuing. You can deselect individual prospects or clear the selection. Your selection is kept as you scroll or page through the same list and carries over to **[!UICONTROL Review touchpoints]**. Ineligible prospects remain unavailable, with the reason shown.
+
 1. To start per-prospect email generation, select **[!UICONTROL Next: Review touchpoints]**.
 
 AI generates a personalized email for each selected prospect and email touchpoint. Phone and LinkedIn InMail touchpoints remain scheduled steps. To continue working during generation, select **[!UICONTROL Notify when ready]**.
@@ -191,7 +202,7 @@ When generation finishes, the Outbound Workflow detail view prompts you to revie
 Before a draft appears for review, [!DNL Marketo Qualifier] checks it against quality guidelines. If it falls short, the draft is rewritten using specific feedback and checked again. The same guidelines inform the first draft, so most emails meet them on the first pass. The checks ensure that:
 
 * The email body contains only the message for the prospect, without internal notes, reasoning, or source references.
-* A meeting request appears only when your calendar is connected in [Profile settings](profile-settings.md), a booking link is available, and the touchpoint prompt asks for a meeting request.
+* A meeting request appears only when your calendar is connected in [Profile settings](profile-settings.md#calendar-configuration) and the touchpoint prompt asks for a meeting request.
 * Bulleted lists are formatted correctly.
 * The email avoids common AI-sounding patterns, including em dashes, lists of three used for rhythm, "not just X, but Y" phrasing, and overused cliches.
 
@@ -237,8 +248,13 @@ For structural or emphasis changes, use **[!UICONTROL Generate with AI]**. AI re
 
 Approval activates the cadence for a prospect. The system does not send emails to a prospect until you approve and enroll them.
 
-1. In the left prospect list, select the prospects whose emails you have reviewed and are ready to send.
+1. In **[!UICONTROL Review touchpoints]**, select the prospects whose emails you have reviewed and are ready to send.
+
+   Use individual checkboxes or the select-all checkbox. Check the selected count, deselect any prospects you are not ready to approve, or clear the selection and start again.
+
 1. Select **[!UICONTROL Approve and enroll prospects]** in the lower-right corner.
+
+Selecting prospects does not approve their emails or send outreach. Approval and eligibility requirements apply to bulk selections as they do to individual prospects.
 
 Approved emails are sent according to the Outbound Workflow's selected days, send window, active-hours option, and time-zone setting. A touchpoint with zero delay sends immediately; every other touchpoint follows its configured delay. Unapproved prospects remain in **[!UICONTROL Ready for Review]**.
 
@@ -309,13 +325,19 @@ The [Email Outbox](email-outbox.md) lists the automated emails sent on your beha
 
 ## Meeting booking
 
-When you connect your calendar, Marketo Qualifier generates a personal booking link that prospects can use to schedule time with you.
+Your personal booking page in [!DNL Adobe Marketo Qualifier] lets prospects schedule time with you using open times from your connected Outlook or Google calendar. Times appear in the prospect's own time zone.
 
-* **Booking links**—Configure your calendar connection and availability in [Profile settings](profile-settings.md). Add the booking link to your email signature so that it appears in outbound emails.
-* **Cadence placement**—Marketo Qualifier inserts your booking link at relevant points in a cadence. You can change its placement.
+* **Booking links**—Connect your calendar and set your availability in [Profile settings](profile-settings.md#calendar-configuration). Marketo Qualifier creates your booking link and adds it to Outbound Workflow emails. You do not need to create, paste, or maintain a scheduling URL.
+* **Cadence placement**—Marketo Qualifier inserts your booking link at relevant points in a cadence. To place it yourself, select **[!UICONTROL Meeting booking]** in the email editor and enter your link text, or leave it empty to show **[!UICONTROL Book a meeting]**.
 * **Booking pause**—When a prospect books a meeting, **[!UICONTROL Meeting Booking Pause]** stops further follow-ups. See [Step 4: Configure Outbound Workflow settings](#step-4-configure-outbound-workflow-settings).
 
-Track booking outcomes on the [Outbound performance](performance.md) page.
+Prospects enter their details in a short booking form and choose an available time. The form details are saved to the prospect in Marketo Qualifier and sent to [!DNL Marketo Engage]. After booking, the prospect receives the confirmation email configured in your profile. You can include a Microsoft Teams meeting link in the confirmation.
+
+Your booking link works wherever it is shared. If a prospect forwards your email and a colleague books through the link, the meeting is booked with you and counted for you.
+
+Each booking is recorded and linked to the Outbound Workflow and representative behind it. The booked-meetings list brings together the prospect, meeting date and time, and representative. Track **[!UICONTROL Meetings booked]** on the [Outbound performance](performance.md#meetings-booked) page.
+
+Booked meetings are also recorded on the matching person in Marketo Engage through [activity sync](integrations.md#configure-activity-sync-outbound-mapping).
 
 ## Outbound Workflow best practices
 

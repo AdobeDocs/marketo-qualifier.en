@@ -81,17 +81,27 @@ After the CRM is connected, select **[!UICONTROL Manage]** for the connection an
    Each field row displays its **[!UICONTROL Display name]**, **[!UICONTROL Field name]**, and **[!UICONTROL Data type]**.
 
 1. Turn on **[!UICONTROL Filterable]** for each prospect, contact, account, or opportunity field that you want to make available as a filter on the **[!UICONTROL Prospects]** list and in [Outbound Workflow targeting](outbound-workflows.md#step-2-configure-targeting-filters).
+
+   Supported types include fields that link to another CRM record, such as Owner, Created By, Campaign, or Parent Account, and number fields, such as No. of Employees. A field cannot be made filterable if its data type does not support filtering or if it is already used in another section.
+
 1. Preview the section and select **[!UICONTROL Add]**.
 
 Mapped fields appear in the corresponding areas of Marketo Qualifier:
 
 * Prospect fields appear on the **[!UICONTROL Person]** tab.
+* Mapped contact fields can be shown as columns in the **[!UICONTROL Leads]** list. Filterable contact and account fields are also available as Leads filters, using the same setup as the **[!UICONTROL Contacts]** list.
 * Account fields appear on the **[!UICONTROL Account]** tab. In a section with the **[!UICONTROL Accounts]** entity type, make fields filterable so that representatives can filter contacts by their associated account's attributes, such as industry, region, or account type.
 * Opportunity fields appear in the **[!UICONTROL Account Opportunity]** section. Filterable opportunity fields also appear as their own columns in **[!UICONTROL My Opportunity Contacts]**, with labels such as **[!UICONTROL Stage (Opportunity)]** to distinguish them from contact fields.
+
+Fields that link to another CRM record show the linked record's name in prospect lists, on prospect pages, and in CRM personalization tokens in emails.
 
 Account-field filtering is available for Salesforce and Microsoft Dynamics 365. Representatives can combine filterable account, contact, and opportunity fields to find contacts and define Outbound Workflow targeting criteria.
 
 ## Configure activity sync (outbound mapping)
+
+Activity sync writes email activities and sales follow-up from Outbound Workflows to the matching person in [!DNL Marketo Engage]. In addition to emails sent, opened, clicked, and replied to, it records **[!UICONTROL Sales Meeting Booked]** when a prospect books through a representative's booking link, **[!UICONTROL Sales LinkedIn Activity]** when a representative completes a LinkedIn InMail task, and **[!UICONTROL Sales Phone Call]** when a representative completes a phone call task.
+
+The activities include the Outbound Workflow name, representative, and meeting or task details. Marketers can use them in Smart Lists, campaigns, scoring, and reports. They are recorded automatically in the background and are available in North America, EMEA, and Australia. For activity details and a Smart List example, see [Configure activity sync](integrations.md#configure-activity-sync-outbound-mapping).
 
 1. From **[!UICONTROL CRM connections]**, select **[!UICONTROL Manage]** for the connected CRM.
 1. Open **[!UICONTROL Outbound mapping]**.
