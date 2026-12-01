@@ -56,7 +56,7 @@ The **[!UICONTROL Emails]** tab reports on email volume and effectiveness:
 
 * **Tiles**: Open rate and click rate, shown by default so that performance is comparable across campaigns of different volume. To view raw counts of emails sent, opened, clicked, and replied to instead, select the toggle.
 * **Weekly email trend chart**: Email activity by week.
-* Per-representative email performance table.
+* Per-representative email performance table. Search the table for a team member to find their email results without scrolling through the full list.
 
 Marketo Qualifier assigns separate statuses to out-of-office replies and bounces so that you can distinguish them from prospect engagement.
 
@@ -76,7 +76,11 @@ The **[!UICONTROL Tasks]** tab reports on manual outreach:
 * **Campaign metrics trend chart**: Campaign KPIs over the selected time period.
 * **[!UICONTROL Campaigns]** table: Email, meeting, call, and LinkedIn message activity for each campaign. To see representative-level detail for a campaign, expand its row.
 
-See [Meeting booking](outbound-workflows.md#meeting-booking) for how bookings are generated.
+## Meetings booked
+
+**[!UICONTROL Meetings booked]** counts bookings made on representatives' personal booking pages, including bookings through forwarded links. Each booking is linked to the Outbound Workflow and representative behind it. If a prospect forwards a representative's email and a colleague books through the link, the booking is counted for that representative.
+
+See [Meeting booking](outbound-workflows.md#meeting-booking) for the booking experience and the list of booked meetings.
 
 >[!MORELIKETHIS]
 >

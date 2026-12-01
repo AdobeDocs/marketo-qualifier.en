@@ -32,12 +32,26 @@ topic_v2:
 
 To view the leads and contacts that you can access, select **[!UICONTROL Prospects]** in the left navigation. Use the list to review each prospect's status and latest activity.
 
+CRM fields linking to records like Owner, Created By, Campaign, or Parent Account show the linked record's name.
+
 ![Prospects table displaying lead status and last activity for prospect management](./assets/prospects.png){width="800" zoomable="yes"}
 
-* **[!UICONTROL Leads]** Leads assigned to you in the connected CRM.
-* **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, with their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.
+* **[!UICONTROL Leads]** Leads assigned to you in the connected CRM, including details from each lead's linked contact when available.
+* **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, including their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.
 * **[!UICONTROL Marketing Highlights]** Prospects sent from Marketo Engage trigger or batch Smart Campaigns, including engagement such as email opens or clicks.
 * **[!UICONTROL People list]** Prospects that you import or add manually.
+
+## Show contact details in the Leads list
+
+The **[!UICONTROL Leads]** list can show details from each lead's linked contact alongside lead fields. These details include the contact's name, email, job title, phone, owner, created and updated dates, and fields that your administrator has mapped.
+
+1. On the **[!UICONTROL Leads]** list, open **[!UICONTROL View settings]**.
+1. Show and reorder the contact columns you need.
+1. To tint contact columns so that they are easy to distinguish from lead columns, select **[!UICONTROL Highlight columns from Contacts]**.
+
+Contact columns that share a name with a lead column are labeled with their source, such as **[!UICONTROL Job Title (Contact)]**.
+
+Linked contact details are available for Salesforce and Microsoft Dynamics 365. In Salesforce, contact details are available for leads that have been converted to a contact.
 
 ## Review prospect context and export the list
 
@@ -67,7 +81,7 @@ To add prospects that do not come from your CRM:
 
    * For a CSV import, upload a CSV in the `firstname,email` format.
      First name and email are required. Last name is optional. The CSV template does not include the CRM lead ID column, but you can add the column and its values to the file before import. If the import fails, review the error message for the fields or values to correct, then upload the file again.
-     Map any custom or additional CSV fields, not only the standard ones. Marketo Qualifier saves these values to each prospect and makes them available later, including for [email generation](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
+     Map custom or additional CSV fields, not just the standard ones. Marketo Qualifier saves these values to each prospect and makes them available later, including for [email generation](outbound-workflows.md#step-5-add-prospects-and-start-email-generation).
    * To add a person manually, enter their details in the form.
 
 1. Select **[!UICONTROL Save]**.
@@ -87,9 +101,15 @@ On the **[!UICONTROL Leads]** and **[!UICONTROL Contacts]** lists, text filters 
 
 Administrators can also make mapped CRM fields available as filters. In **[!UICONTROL Admin Settings]**, turn on **[!UICONTROL Filterable]** for each field that users use to find prospects. See [Map CRM fields](integrations.md#map-crm-fields-inbound-mapping).
 
+Supported fields include fields that link to another CRM record and number fields. Filter linked fields by the record's name, for example **[!UICONTROL Campaign]** contains `Webinar` or **[!UICONTROL Created By]** is `Jane`. Use number fields, such as **[!UICONTROL No. of Employees]**, to narrow prospects by company size or other counts. Combine these conditions with other CRM filters, or use them in [Outbound Workflow targeting](outbound-workflows.md#step-2-configure-targeting-filters).
+
+On the **[!UICONTROL Leads]** list, you can filter by fields from a lead's linked contact and account and combine them with lead filters. Your administrator chooses which contact and account fields are filterable, using the same field mappings as the **[!UICONTROL Contacts]** list.
+
 In **[!UICONTROL My Opportunity Contacts]**, you can also filter contacts by fields from their associated opportunities, such as stage, type, and close date. Opportunity fields have labels such as **[!UICONTROL Stage (Opportunity)]**, which distinguishes them from contact fields. Your administrator controls which opportunity fields are available as filters.
 
 You can also filter contacts by fields from their associated account, such as industry, region, or account type. Your administrator chooses which account fields are filterable. Combine account, contact, and opportunity filters to find, for example, contacts in a specific role at accounts in a specific industry. Account-field filtering is available for Salesforce and Microsoft Dynamics 365, and the same fields can be used in [Outbound Workflow targeting](outbound-workflows.md#step-2-configure-targeting-filters).
+
+Account fields can include linked records, such as the account's **[!UICONTROL Created By]**. Filtering contacts by their account's linked records is available in the **[!UICONTROL All]**, **[!UICONTROL My Contacts]**, and **[!UICONTROL My Opportunity Contacts]** views.
 
 ### Filter by Marketing Highlights
 
@@ -106,7 +126,7 @@ Marketing Highlights is available in all production regions. To send leads with 
 
 ## Review prospect details
 
-To open a prospect's profile, select the prospect. Review the signals that matter before you reach out:
+To open a prospect's profile, select the prospect. Review the relevant information before you contact the prospect:
 
 * **AI person summary**—An AI-written snapshot of the lead or contact and their recent engagement. Use the summary to understand the person quickly before reviewing individual activities. AI person summaries are available on instances running [!DNL Marketo Optimizer] Prime or Ultimate.
 * **Activity list**—A chronological list that shows the past 90 days of marketing activity.
@@ -117,10 +137,10 @@ To open a prospect's profile, select the prospect. Review the signals that matte
 
 In addition to the standing AI person summary, you can generate meeting prep tailored to a specific upcoming call from the **[!UICONTROL Meeting research]** tab, next to **[!UICONTROL Account research]**.
 
-Meeting prep combines web research about the prospect and their company with evidence from case studies about peer customers who use the product you are selling. Case-study talking points can include measurable customer results. The sources are combined into one brief, with talking points ranked by relevance. Each talking point identifies whether it comes from case studies, web research, or both. If no relevant case-study evidence is available, meeting prep uses web research.
+Meeting prep combines web research about the prospect and their company with evidence from case studies about peer customers who use the product you are selling. Case-study talking points can include measurable customer results. The sources are combined into one brief, ranking talking points by relevance. Each talking point identifies whether it comes from case studies, web research, or both. If no relevant case-study evidence is available, meeting prep uses web research.
 
 * **Goal-based**—If the prospect is enrolled in a running Outbound Workflow, select it. The prep aligns to that Outbound Workflow's goal, such as booking a meeting or re-engaging the prospect.
-* **Custom prompt**—Enter what you want to prepare for, for example `Focus on renewal risk` or `Prepare for a technical deep dive with their IT lead`. The prep matches your prompt. The custom prompt option is available whenever the prospect is not in a running Outbound Workflow.
+* **Custom prompt**—Enter the topic you want to prepare for, for example `Focus on renewal risk` or `Prepare for a technical deep dive with their IT leader`. The prep matches your prompt. The custom prompt option is available whenever the prospect is not in a running Outbound Workflow.
 
 The brief continues to follow the Outbound Workflow goal or custom prompt you choose. How you generate meeting prep does not change.
 

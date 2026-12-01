@@ -42,6 +42,9 @@ Your request can include these criteria:
 | Ownership | Your accounts or accounts assigned to a named owner |
 | Pipeline | Accounts with or without an open opportunity, subject to the [Salesforce limits](#current-scope-and-limits) |
 | Account details | Name, website or domain, and account number |
+| Your CRM account fields | Custom fields and your organization's picklist values, such as the values used in Industry |
+
+For Salesforce and Microsoft Dynamics 365, account descriptions use your organization's own CRM account fields, including custom fields. Use the picklist values your organization uses, even when they differ from common industry names.
 
 Other sample requests include:
 
@@ -148,7 +151,6 @@ Adding leads does not replace email review and approval. Follow the steps to [re
 During the Beta, keep these limits in mind:
 
 * Ask for one column or one signal per request.
-* Smart audience uses standard CRM account fields. Custom CRM fields are not supported.
 * Filtering by the products an account owns is not supported.
 * For Salesforce, finding accounts that have an open opportunity is not available. Finding accounts with no open opportunity works with both CRMs.
 * For Salesforce, requests about hiring for a specific role, such as sales representatives, are not available.

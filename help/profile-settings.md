@@ -32,8 +32,7 @@ In the left navigation, expand **[!UICONTROL Configuration]** and select **[!UIC
 In the **[!UICONTROL Email settings]** tab, set up your email connections.
 
 * **[!UICONTROL Email connections]** — Select Microsoft Outlook or Google and follow the sign-in process. See [Connect Outlook](integrations.md#connect-outlook) for the access you approve and the administrator approval path, if required.
-* **[!UICONTROL Email signature]** — Add or update the signature used in generated emails. Include your [meeting booking](outbound-workflows.md#meeting-booking) link so that prospects can schedule time with you.
-* **[!UICONTROL Meeting booking link]** - Send a meeting invite within your emails. Takes the meeting URL.
+* **[!UICONTROL Email signature]** — Add or update the signature used in generated emails.
 
 ### Email drafting context
 
@@ -55,11 +54,15 @@ By default, drafts use a house-style context, so your existing drafts do not cha
 
 ## Calendar configuration
 
-On the **[!UICONTROL Calendar configuration]** tab, set your time zone and availability.
+Connecting a calendar sets up your personal booking page and booking link in [!DNL Adobe Marketo Qualifier]. Prospects see your open times in their own time zone. Marketo Qualifier adds the booking link to your outreach emails, so you do not need to create or paste a scheduling URL.
 
-* **[!UICONTROL Calendar connection]**—Select **[!UICONTROL Connect]** and follow the Microsoft sign-in process.
-* **[!UICONTROL Meeting confirmation email]**—Define the subject and body of the confirmation email that a prospect receives after booking a meeting.
+On the **[!UICONTROL Calendar configuration]** tab, connect your calendar and configure meeting preferences.
+
+* **[!UICONTROL Calendar connection]**—Select **[!UICONTROL Connect to Outlook]** or **[!UICONTROL Connect to Google]** and follow the sign-in process.
+* **[!UICONTROL Meeting confirmation email]**—Define the subject and body of the confirmation email that a prospect receives after booking a meeting. To add a Teams link to the meeting, select **[!UICONTROL Include Microsoft Teams meeting link]**.
 * **[!UICONTROL Preferences]**—Set the default meeting length and the buffer between meetings.
+
+Open times follow your [Calendar availability](#calendar-availability) settings. For the prospect booking experience and how bookings are recorded, see [Meeting booking](outbound-workflows.md#meeting-booking).
 
 If you disconnect your calendar:
 
@@ -71,8 +74,8 @@ If you disconnect your calendar:
 
 Your calendar availability in Adobe Marketo Qualifier is based on two inputs:
 
-* Your connected work calendar, such as Outlook or Gmail
-* The availability and time-slot rules in **[!UICONTROL Calendar configuration]**
+* Your connected Outlook or Google calendar
+* The availability and time-slot rules in **[!UICONTROL Calendar availability]**
 
 Marketo Qualifier reads free/busy status, not event details, from the connected calendar. It combines this status with your rules to determine the time slots that prospects can book.
 

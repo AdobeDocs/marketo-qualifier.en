@@ -72,6 +72,8 @@ Two actions are available from the work panel header:
 * **[!UICONTROL Mark complete]**—Use this action after you make the call, send the InMail, or review the emails. The queue advances to the next task.
 * **[!UICONTROL Skip]**—Use this action when you cannot complete the step but want to keep the prospect in the Outbound Workflow. The prospect advances to the next cadence step.
 
+When [activity sync](integrations.md#configure-activity-sync-outbound-mapping) is on, marking a phone call or LinkedIn InMail task complete automatically records a **[!UICONTROL Sales Phone Call]** or **[!UICONTROL Sales LinkedIn Activity]** activity on the matching person in [!DNL Marketo Engage]. The activity includes the Outbound Workflow name, representative, and call notes or InMail content. You do not need to log the activity separately.
+
 Phone call and LinkedIn InMail tasks can be skipped automatically if they remain open past the configured threshold. An automatic skip advances the prospect through the cadence and does not affect scheduled email touchpoints.
 
 ### Filter, search, and sort

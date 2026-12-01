@@ -35,7 +35,7 @@ The app is part of the [!DNL Marketo] product family, alongside [!DNL Marketo En
 * **Build target lists with [Smart audience (Beta)](smart-audience.md)** by describing accounts in plain language, adding CRM data and growth signals, and reviewing scored leads for an Outbound Workflow.
 * **Build goal-driven Outbound Workflows** in which AI proposes a cadence and drafts personalized emails for each prospect.
 * **Process outreach in one queue** for phone calls, LinkedIn InMails, and email reviews.
-* **Book meetings automatically** by connecting your calendar and inserting a personal booking link into your cadence.
+* **Book meetings automatically** by connecting your calendar. Your personal booking link is added to outreach emails for you.
 * **Inform AI outreach with your own materials** by building a playbook in the Knowledge Center.
 * **Ask questions in natural language** with AI Chat, which uses your CRM, engagement, and Knowledge Center data.
 * **Track outreach performance** with email and meeting-booking reports.
