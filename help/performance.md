@@ -28,7 +28,7 @@ topic_v2:
 
 To track outbound activity and results across your team, select **[!UICONTROL Outbound performance]** in the left navigation. The dashboard has two views: **[!UICONTROL Organization Performance]** and **[!UICONTROL Campaign Performance]**.
 
-![Outbound Performance](assets/outbound-performance.png){width="800" zoomable="yes"}
+![Outbound performance Overview showing email engagement with all team members selected](assets/outbound-performance-overview.png){width="800" zoomable="yes"}
 
 ## Filter and time period
 
@@ -48,6 +48,10 @@ The **[!UICONTROL Organization Performance]** > **[!UICONTROL Overview]** tab op
 The **[!UICONTROL Overview]** tab summarizes outbound results. Click on any of the boxes to display the chart with that information.
 
 Every tile and the **[!UICONTROL Performance trend]** chart follow the team member filter and selected time period. For the same filter and period, **[!UICONTROL Active prospects]** and **[!UICONTROL Meetings booked]** match the [Overview tab on the Outbound Workflows page](outbound-workflows.md#review-the-outbound-workflows-overview). Meetings booked counts bookings made during the selected period.
+
+To see active prospects and meetings booked together, select **[!UICONTROL Pipeline]**.
+
+![Overview with Pipeline selected, showing active prospects, meetings booked, and the performance trend](assets/outbound-performance-overview-pipeline.png){width="800" zoomable="yes"}
 
 * **Tiles**: Pipeline, email engagement, and manual activity, each with a trend change against the previous period.
 * **Performance trend chart**: Outbound performance over the selected time period.
