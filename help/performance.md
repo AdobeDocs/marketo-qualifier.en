@@ -28,7 +28,7 @@ topic_v2:
 
 To track outbound activity and results across your team, select **[!UICONTROL Outbound performance]** in the left navigation. The dashboard has two views: **[!UICONTROL Organization Performance]** and **[!UICONTROL Campaign Performance]**.
 
-![Outbound performance Overview showing email engagement with all team members selected](assets/outbound-performance-overview.png){width="800" zoomable="yes"}
+![Outbound performance landing page showing the Overview tab filtered to the current user's results](assets/outbound-performance-default.png){width="800" zoomable="yes"}
 
 ## Filter and time period
 

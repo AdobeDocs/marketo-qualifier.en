@@ -27,6 +27,10 @@ topic_v2:
 
 An Outbound Workflow is a goal-driven outreach cadence. You define the goal and targeting criteria. AI then proposes a multitouch cadence and writes personalized email content for each prospect. Before you activate the cadence, review and approve each email.
 
+To browse your workflows, select **[!UICONTROL Outbound workflows]** in the left navigation.
+
+![Outbound workflows landing page with the Browse tab and workflow table](assets/outbound-workflows-default.png){width="800" zoomable="yes"}
+
 An Outbound Workflow connects four elements:
 
 * **Goal**—The outcome you want from the outreach, such as booking a discovery call or increasing event registration.

@@ -24,6 +24,10 @@ topic_v2:
 
 Use **[!UICONTROL Email Outbox]** to review emails sent by Outbound Workflows and any replies. You can confirm what was sent, read replies in context, and open the Outbound Workflow that sent a message.
 
+To open the outbox, select **[!UICONTROL Activities]** > **[!UICONTROL Email outbox]** in the left navigation.
+
+![Email outbox landing page before any emails have been sent](assets/email-outbox-default.png){width="800" zoomable="yes"}
+
 The page has two panels: a list of emails on the left and a reading view on the right. Drag the divider between them to resize the list.
 
 ## Read the email list

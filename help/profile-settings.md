@@ -25,7 +25,7 @@ topic_v2:
 
 In the left navigation, expand **[!UICONTROL Configuration]** and select **[!UICONTROL Profile settings]**. Use these settings to manage your personal details, email connection, calendar, and chat availability.
 
-![Profile settings](assets/profile-email-config.png)
+![Profile settings landing page with email connections and signature settings](assets/profile-settings-default.png){width="800" zoomable="yes"}
 
 ## Email settings
 
