@@ -46,7 +46,8 @@ The AI uses the goal to suggest targeting filters, design the cadence, draft tou
 | **Touchpoint prompt** | Instructions the AI follows when generating an email subject line and body for a prospect, including tone, length, focus, and call to action. |
 | **Cadence** | The full sequence of touchpoints: how many, in what order, and on which days. |
 | **Targeting filter** | A condition that limits the Outbound Workflow to a subset of prospects. |
-| **Draft** | A generated email that is ready for review but not yet approved. |
+| **Draft** | A generated email that is not yet approved. Each draft shows whether it passed all quality checks or needs edits. |
+| **Quality checks** | Checks that score generated drafts against instructions, writing quality, and formatting before approval. |
 | **Reasoning** | The AI's explanation of how it wrote a given email, including the signals and data sources it used. |
 | **Enrollment** | Approving a prospect's drafts, which activates the cadence and queues emails to send during the Outbound Workflow's send window. |
 
@@ -187,7 +188,9 @@ You can also add leads to an existing Outbound Workflow from a [Smart audience (
 
 1. To start per-prospect email generation, select **[!UICONTROL Next: Review touchpoints]**.
 
-AI generates a personalized email for each selected prospect and email touchpoint. Phone and LinkedIn InMail touchpoints remain scheduled steps. To continue working during generation, select **[!UICONTROL Notify when ready]**.
+AI generates a personalized email for each selected prospect and email touchpoint. Phone and LinkedIn InMail touchpoints remain scheduled steps.
+
+The **[!UICONTROL Review touchpoints]** page shows progress as drafts are written, checked, and scored. The **[!UICONTROL Generation summary]** shows how many prospects' drafts are ready while the rest are still being written. The chart fills in as checks finish, and the page updates automatically without a refresh. To continue working during generation, select **[!UICONTROL Notify when ready]**.
 
 For each prospect, the AI combines the touchpoint prompt with person and account data, engagement history, and recent news to produce a subject line and body.
 
@@ -197,23 +200,63 @@ Emails can also be generated in the prospect's language, with correct greetings,
 
 ## Review and refine generated emails
 
-When generation finishes, the Outbound Workflow detail view prompts you to review the drafts. [!DNL Marketo Qualifier] does not send email until you approve it.
+The **[!UICONTROL Review touchpoints]** page helps you find drafts that need attention before you approve outreach. [!DNL Marketo Qualifier] checks generated drafts and automatically rewrites a draft that misses a quality check, then checks it again. If it still misses a check, the prospect is flagged for review. Flagged prospects cannot be approved and their emails are not sent until you fix the drafts or [skip review](#skip-review-for-a-flagged-prospect).
 
-Before a draft appears for review, [!DNL Marketo Qualifier] checks it against quality guidelines. If it falls short, the draft is rewritten using specific feedback and checked again. The same guidelines inform the first draft, so most emails meet them on the first pass. The checks ensure that:
+1. To open **[!UICONTROL Review touchpoints]** from the Outbound Workflow detail view, select **[!UICONTROL Review drafts]** in the banner.
+1. Review the **[!UICONTROL Generation summary]**. It shows the percentage and number of prospects whose drafts passed every check, with prospects grouped by readiness.
 
-* The email body contains only the message for the prospect, without internal notes, reasoning, or source references.
-* A meeting request appears only when your calendar is connected in [Profile settings](profile-settings.md#calendar-configuration) and the touchpoint prompt asks for a meeting request.
-* Bulleted lists are formatted correctly.
-* The email avoids AI-sounding patterns, including em dashes, lists of three, "not just X, but Y" phrasing, and cliches.
+   ![Generation summary with draft-readiness groups and scores across five quality checks](assets/review-touchpoints-quality-checks.png){width="800" zoomable="yes"}
 
-You still review, edit, and approve every email before it is sent. Reasoning, direct edits, and **[!UICONTROL Generate with AI]** work as before.
+1. To focus the prospect list, select a group:
 
-1. In the Outbound Workflow detail view, select **[!UICONTROL Review drafts]** in the banner.
-1. The **[!UICONTROL Review touchpoints]** step has two tabs:
-   * **[!UICONTROL Ready for Review]**—Emails that have finished generating.
-   * **[!UICONTROL Generating]**—Emails that are still being written.
-1. To load a prospect's touchpoints on the right, select the prospect's name in the list on the left.
-1. To expand a touchpoint and read the full subject line and body, use its chevron (**>**).
+   * **[!UICONTROL Passed all checks]**: Every draft passed every quality check.
+   * **[!UICONTROL Flagged for review]**: At least one draft has a check to review and fix before sending.
+   * **[!UICONTROL Not generated]**: Drafts could not be written. To see why, select the prospect.
+
+1. To load a prospect's touchpoints on the right, select their name in the list on the left. To return to the full list, select **[!UICONTROL View all prospects]**.
+1. To read a touchpoint's full subject line and body, expand it.
+
+### Review quality checks
+
+The **[!UICONTROL Quality checks]** chart scores drafts from 0 to 100 on five checks:
+
+* **[!UICONTROL Workflow instruction match]**: How well the draft follows its touchpoint instructions, with factual claims supported by the available information.
+* **[!UICONTROL Custom instruction match]**: How well the draft follows your custom instructions for tone, wording, and writing style.
+* **[!UICONTROL Copy readiness]**: Whether the subject and body contain finished copy for the recipient, with personalization resolved and internal material kept out.
+* **[!UICONTROL Natural writing style]**: Whether the draft avoids canned language and formulaic phrasing.
+* **[!UICONTROL Formatting correctness]**: Whether the draft avoids unrequested em dashes and broken lists, and includes correctly placed and formatted meeting links when needed.
+
+To find where drafts need work, compare **[!UICONTROL All prospects]**, **[!UICONTROL Passed all checks]**, and **[!UICONTROL Flagged for review]**. To see what a check measures and how each group scored, point to the check.
+
+Each touchpoint shows **[!UICONTROL Passed all checks]** or **[!UICONTROL Edits needed]**. For a flagged prospect, a banner identifies how many checks need review and links to the affected steps.
+
+1. To open the affected touchpoint, select its step link in the banner.
+1. Expand the touchpoint marked **[!UICONTROL Edits needed]**.
+1. Under **[!UICONTROL Reasoning]**, review the **[!UICONTROL Quote from the draft]**, the **[!UICONTROL Issue]**, and the **[!UICONTROL Suggested fix]**.
+1. Edit or rewrite the draft, then review the result before approving it.
+
+### Skip review for a flagged prospect
+
+Skip review only after reading the flagged drafts and deciding that they are suitable to send as written. Skipping review overrides the flagged checks and marks the prospect **[!UICONTROL Approved and ready to send]**.
+
+1. Select the flagged prospect and read the affected touchpoints.
+1. Select **[!UICONTROL Skip review]** in the banner.
+1. Review the confirmation and confirm that you want to skip review.
+
+The action is recorded in the prospect's **[!UICONTROL Activity]**. To reverse it, select **[!UICONTROL Undo]** in the confirmation message.
+
+### Rewrite drafts for selected prospects
+
+To change drafts for several prospects without restarting the Outbound Workflow, use **[!UICONTROL Rewrite]**.
+
+1. In **[!UICONTROL Review touchpoints]**, select prospects using their checkboxes.
+1. Select **[!UICONTROL Rewrite]**.
+1. For prospects with existing drafts, choose all touchpoints or specific touchpoints. Add custom instructions if needed, such as `Focus on the prospect's recent funding round`.
+1. Confirm the rewrite, then review the new drafts and quality-check results.
+
+For prospects in **[!UICONTROL Not generated]**, Rewrite generates drafts for all touchpoints using the Outbound Workflow's touchpoint instructions. You can select these prospects together with prospects who already have drafts. Your touchpoint selection and custom instructions apply to existing drafts; the other prospects receive drafts for all touchpoints.
+
+To rewrite a single email in the editor, use **[!UICONTROL Generate with AI]** instead.
 
 ### Read the AI reasoning
 
@@ -248,6 +291,8 @@ For structural or emphasis changes, use **[!UICONTROL Generate with AI]**. AI re
 
 Approval activates the cadence for a prospect. The system does not send emails to a prospect until you approve and enroll them.
 
+For a flagged prospect, fix the drafts before approval or use [Skip review](#skip-review-for-a-flagged-prospect) to override the flagged checks. Skipping review marks the prospect **[!UICONTROL Approved and ready to send]**.
+
 1. In **[!UICONTROL Review touchpoints]**, select the prospects whose emails you have reviewed and are ready to send.
 
    Use individual checkboxes or the select-all checkbox. Check the selected count, deselect any prospects you are not ready to approve, or clear the selection and start again.
@@ -256,7 +301,7 @@ Approval activates the cadence for a prospect. The system does not send emails t
 
 Selecting prospects does not approve their emails or send outreach. Approval and eligibility requirements apply to bulk selections as they do to individual prospects.
 
-Approved emails are sent according to the Outbound Workflow's selected days, send window, active-hours option, and time-zone setting. A touchpoint with zero delay sends immediately; every other touchpoint follows its configured delay. Unapproved prospects remain in **[!UICONTROL Ready for Review]**.
+Approved emails are sent according to the Outbound Workflow's selected days, send window, active-hours option, and time-zone setting. A touchpoint with zero delay sends immediately; every other touchpoint follows its configured delay. Prospects awaiting approval remain available in **[!UICONTROL Review touchpoints]**, grouped under **[!UICONTROL Passed all checks]** or **[!UICONTROL Flagged for review]**. Prospects without drafts appear under **[!UICONTROL Not generated]**.
 
 ## Share an Outbound Workflow
 
@@ -273,6 +318,7 @@ When you enroll prospects in a shared Outbound Workflow, choose whether email is
 Use these filters to keep shared Outbound Workflows and results focused:
 
 * On **[!UICONTROL Engaged Prospects]** and **[!UICONTROL Performance]**, use **[!UICONTROL Enrolled by]** to filter prospects by the user who enrolled them. The filter defaults to prospects that you enrolled.
+* On the Outbound Workflows page's **[!UICONTROL Overview]** tab, use **[!UICONTROL Enrolled by]** to filter results. See [Review the Outbound Workflows overview](#review-the-outbound-workflows-overview).
 * On the **[!UICONTROL Browse]** tab, use the sharing filter to select **[!UICONTROL Shared by me]**, **[!UICONTROL Shared with me]**, **[!UICONTROL Private]**, or **[!UICONTROL All]**.
 
 ## Review and send AI draft replies
@@ -319,6 +365,29 @@ To change the touchpoints of a running Outbound Workflow, duplicate it and edit 
 
 On the **[!UICONTROL Outbound Workflows]** page, the **[!UICONTROL Browse]** tab lists every Outbound Workflow available to you. Each card shows the goal, configured touchpoints, and performance metrics. Use this view to monitor Outbound Workflows, review drafts, add prospects, or duplicate a workflow.
 
+### Review the Outbound Workflows overview
+
+To see results across Outbound Workflows, select the **[!UICONTROL Overview]** tab on the **[!UICONTROL Outbound Workflows]** page.
+
+![Outbound Workflows Overview with the Enrolled by filter cleared to show organization-wide results](assets/outbound-workflows-overview.png){width="800" zoomable="yes"}
+
+The **[!UICONTROL Enrolled by]** filter defaults to you for every user, including administrators. To see results for the whole organization, clear the filter. Use **[!UICONTROL Time period]** to choose the reporting window.
+
+The overview includes these tiles:
+
+* **[!UICONTROL Active prospects]**
+* **[!UICONTROL Emails sent]**
+* **[!UICONTROL Email opens]**
+* **[!UICONTROL Email clicks]**
+* **[!UICONTROL Email replies]**
+* **[!UICONTROL Meetings booked]**
+
+The **[!UICONTROL Activity over time]** chart shows email engagement and meetings booked over the selected period. **[!UICONTROL Prospect engagement]** shows Engaged, Active, and Completed prospects.
+
+The tiles, chart, and Engaged and Active prospect counts follow the **[!UICONTROL Enrolled by]** filter and selected time period. **[!UICONTROL Completed prospects]** is an all-time count and does not follow these controls.
+
+For the same filter and time period, **[!UICONTROL Active prospects]** and **[!UICONTROL Meetings booked]** match the **[!UICONTROL Overview]** tab in [Outbound performance](performance.md#overview-tab). Meetings booked counts bookings made during the selected period, rather than prospects whose current status is Meeting booked.
+
 ## Email outbox
 
 The [Email Outbox](email-outbox.md) lists the automated emails sent on your behalf and any replies.
@@ -342,10 +411,11 @@ Booked meetings are also recorded on the matching person in Marketo Engage throu
 ## Outbound Workflow best practices
 
 * **Define a specific goal.** Targeting, cadence, and emails all derive from the goal. State the outcome that you want the Outbound Workflow to achieve.
-* **Finalize touchpoint prompts before per-prospect generation.** After bulk generation, changes are typically made one prospect at a time.
-* **Use Reasoning as a quality check.** If the wrong signal is emphasized or a relevant signal is missing, edit the email or revise the touchpoint prompt and regenerate the cadence.
+* **Finalize touchpoint prompts before per-prospect generation.** Review the shared instructions before generating drafts. To refine existing drafts for several prospects, use **[!UICONTROL Rewrite]**.
+* **Use Reasoning as a quality check.** If the wrong signal is emphasized or a relevant signal is missing, edit the email or rewrite the selected drafts with clearer instructions.
 * **Match the editing tool to the change.** Use direct edits for wording and tone. Use **[!UICONTROL Generate with AI]** for restructuring or reframing.
 * **Approve only what you have reviewed.** Expand touchpoints, read the content, and refine where needed before enrollment.
+* **Start with flagged drafts.** Select **[!UICONTROL Flagged for review]** and use each **[!UICONTROL Suggested fix]** to address issues. Skip review only after reading the drafts and deciding that they are suitable to send as written.
 
 >[!MORELIKETHIS]
 >

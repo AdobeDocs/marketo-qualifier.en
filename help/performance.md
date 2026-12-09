@@ -37,6 +37,8 @@ These controls apply across both views and all tabs:
 * **[!UICONTROL Filters]**: To narrow the dashboard by team member and campaign, select **[!UICONTROL Filters]**.
 * **[!UICONTROL Time period]**: Select a reporting window of 7, 15, 30, 60, 90, 180, or 365 days.
 
+The **[!UICONTROL Organization Performance]** > **[!UICONTROL Overview]** tab opens on your own results, with **[!UICONTROL Filter by team member]** set to you. This default applies to every user, including administrators. To see results for the whole organization, open the team member filter and select **[!UICONTROL Clear all]**.
+
 ## Organization performance
 
 **[!UICONTROL Organization Performance]** Reports on outbound activity and results across the team. It has three tabs: **[!UICONTROL Overview]**, **[!UICONTROL Emails]**, and **[!UICONTROL Tasks]**.
@@ -44,6 +46,8 @@ These controls apply across both views and all tabs:
 ### Overview tab
 
 The **[!UICONTROL Overview]** tab summarizes outbound results. Click on any of the boxes to display the chart with that information.
+
+Every tile and the **[!UICONTROL Performance trend]** chart follow the team member filter and selected time period. For the same filter and period, **[!UICONTROL Active prospects]** and **[!UICONTROL Meetings booked]** match the [Overview tab on the Outbound Workflows page](outbound-workflows.md#review-the-outbound-workflows-overview). Meetings booked counts bookings made during the selected period.
 
 * **Tiles**: Pipeline, email engagement, and manual activity, each with a trend change against the previous period.
 * **Performance trend chart**: Outbound performance over the selected time period.
@@ -74,7 +78,7 @@ The **[!UICONTROL Tasks]** tab reports on manual outreach:
 
 * **KPI tiles**: Active prospects, open rate, click rate, reply rate, and meetings booked. The system shows open and click rate by default so that performance is comparable across campaigns of different volume. To view raw counts instead, select the toggle.
 * **Campaign metrics trend chart**: Campaign KPIs over the selected time period.
-* **[!UICONTROL Campaigns]** table: Email, meeting, call, and LinkedIn message activity for each campaign. To see representative-level detail for a campaign, expand its row.
+* **[!UICONTROL Campaigns]** table: Email, meeting, call, and LinkedIn message activity for each campaign. To sort all campaigns in ascending or descending order, select any column header. Sorting covers all campaigns, not only those currently in view. To see representative-level detail for a campaign, expand its row. Expanded representative rows stay grouped under their campaign when you sort.
 
 ## Meetings booked
 
