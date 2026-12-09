@@ -12,6 +12,13 @@ role_v2:
 ---
 # [!DNL Adobe Marketo Qualifier] release notes
 
+## Upcoming release
+
+The publication date for these updates is to be determined.
+
+* Review drafts on the redesigned Review touchpoints page. See which prospects passed all checks, were flagged for review, or could not be generated, and compare scores across five quality checks. Use specific feedback to fix drafts, skip review when a draft is suitable as written, or rewrite drafts for selected prospects. [Learn more](outbound-workflows.md#review-and-refine-generated-emails).
+* The Overview tabs in Outbound Workflows and Outbound performance open on your own results and show the same Active prospects and Meetings booked numbers for the same filter and time period. Clear the filter to see your whole organization. Sort the Campaigns table in Outbound performance by any column. [Learn more](performance.md#overview-tab).
+
 ## Nov 2026 release
 
 * Show details from each lead's linked contact in the Leads list, filter leads by contact and account fields, and personalize emails to leads with contact and account tokens. [Learn more](prospects.md#show-contact-details-in-the-leads-list).

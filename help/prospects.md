@@ -32,9 +32,9 @@ topic_v2:
 
 To view the leads and contacts that you can access, select **[!UICONTROL Prospects]** in the left navigation. Use the list to review each prospect's status and latest activity.
 
-CRM fields linking to records like Owner, Created By, Campaign, or Parent Account show the linked record's name.
+![Prospects landing page with the Leads tab, filters, and prospect table](assets/prospects-default.png){width="800" zoomable="yes"}
 
-![Prospects table displaying lead status and last activity for prospect management](./assets/prospects.png){width="800" zoomable="yes"}
+CRM fields linking to records like Owner, Created By, Campaign, or Parent Account show the linked record's name.
 
 * **[!UICONTROL Leads]** Leads assigned to you in the connected CRM, including details from each lead's linked contact when available.
 * **[!UICONTROL Contacts]** Contacts assigned to you in the connected CRM, including their associated account. Contact details also include the owner's name. These details are available for Salesforce and Microsoft Dynamics 365.

@@ -44,6 +44,10 @@ The app is part of the [!DNL Marketo] product family, alongside [!DNL Marketo En
 
 ## Use the home page
 
+To open your daily starting point, select **[!UICONTROL Home]** in the left navigation.
+
+![Home page with AI Chat, upcoming tasks, and agent recommendations](assets/home-default.png){width="800" zoomable="yes"}
+
 The home page provides a starting point for your daily work. First-time guidance and starter prompts help you open **[!UICONTROL AI Chat]** and ask a question. Quick links take you directly to **[!UICONTROL Prospects]**, **[!UICONTROL Outbound Workflows]**, and **[!UICONTROL Tasks]**.
 
 The home page also shows upcoming tasks and Outbound Workflows. In the task list, choose calendar tasks or agent-suggested tasks so that you can focus on the work that matters next.

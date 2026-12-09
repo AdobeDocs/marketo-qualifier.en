@@ -10,6 +10,10 @@ badgeBeta: label="Beta" type="Informative"
 
 Smart audience (Beta) helps you find the accounts and people to work next in [!DNL Adobe Marketo Qualifier]. Describe your audience in plain language, refine the account list with CRM data and growth signals, find relevant leads, and add selected leads to an Outbound Workflow.
 
+To open the landing page, select **[!UICONTROL Smart Audience]** in the left navigation.
+
+![Smart audience landing page with an example audience and starter prompts](assets/smart-audience-default.png){width="800" zoomable="yes"}
+
 Work in the list view with its grid, filters, and buttons, or use chat to describe what you want. Both work on the same list: changes in one appear in the other. If a change does not appear right away, select **[!UICONTROL Refresh]**.
 
 The progress tracker at the top of each list shows three stages: **[!UICONTROL Build smart audience list]**, **[!UICONTROL Prioritize leads]**, and **[!UICONTROL Add to outbound workflow]**.

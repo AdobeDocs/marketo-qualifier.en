@@ -32,6 +32,10 @@ topic_v2:
 
 Use **[!UICONTROL Admin Settings]** to configure CRM integrations, manage the Knowledge Center, and configure email opt-out.
 
+To open the administration page, select **[!UICONTROL Administration]** > **[!UICONTROL Admin settings]** in the left navigation.
+
+![Admin settings landing page showing the connected Salesforce CRM and field mapping](assets/admin-settings-default.png){width="800" zoomable="yes"}
+
 [!DNL Adobe Marketo Qualifier] It connects to Salesforce or Microsoft Dynamics 365. The connection gives the Account Qualification Agent (AQA) a consistent view of leads, accounts, contacts, activities, and owners. Marketo Qualifier can also write outreach activities and opt-out status back to the CRM and synchronize outreach activities to Marketo.
 
 To configure CRM connections, field mapping, and activity synchronization, go to **[!UICONTROL Administration]** > **[!UICONTROL Admin Settings]** > **[!UICONTROL CRM connections]**. Standard users can use the configured CRM data and filters but cannot change these settings. To connect a CRM for the first time, see [Get started](getting-started.md#connect-your-crm).
