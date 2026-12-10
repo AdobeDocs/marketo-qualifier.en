@@ -16,6 +16,7 @@ role_v2:
 
 The publication date for these updates is to be determined.
 
+* Write touchpoint emails in the new editor using fixed copy, AI-written sections, or both. Personalize subjects and bodies with CRM and Marketo tokens and fallback text, insert your booking link, and preview the email for a prospect before adding prospects. [Learn more](outbound-workflows.md#step-3-generate-and-review-touchpoints).
 * Review drafts on the redesigned Review touchpoints page. See which prospects passed all checks, were flagged for review, or could not be generated, and compare scores across five quality checks. Use specific feedback to fix drafts, skip review when a draft is suitable as written, or rewrite drafts for selected prospects. [Learn more](outbound-workflows.md#review-and-refine-generated-emails).
 * The Overview tabs in Outbound Workflows and Outbound performance open on your own results and show the same Active prospects and Meetings booked numbers for the same filter and time period. Clear the filter to see your whole organization. Sort the Campaigns table in Outbound performance by any column. [Learn more](performance.md#overview-tab).
 
