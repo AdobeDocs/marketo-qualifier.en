@@ -1,6 +1,6 @@
 ---
 title: Create and manage Outbound Workflows
-description: Learn how to create, share, review, and manage AI-generated Outbound Workflows in [!DNL Adobe Marketo Qualifier] to run goal-driven outreach cadences.
+description: Learn how to create Outbound Workflows, write and preview personalized touchpoint emails, and review outreach in [!DNL Adobe Marketo Qualifier].
 feature: Agentic AI, Sales Insights, Account Journeys
 role: User
 TQID: 'https://experienceleague.adobe.com/n3FbuiM2zF9QSqaKx1bhBSdbsf-w7vEsEGjCQTBo3g4'
@@ -25,7 +25,7 @@ topic_v2:
 
 # Outbound Workflows
 
-An Outbound Workflow is a goal-driven outreach cadence. You define the goal and targeting criteria. AI then proposes a multitouch cadence and writes personalized email content for each prospect. Before you activate the cadence, review and approve each email.
+An Outbound Workflow is a goal-driven outreach cadence. You define the goal and targeting criteria. AI then proposes a multitouch cadence. Write the email content yourself, use AI-written sections, or combine both. Before you activate the cadence, review and approve each email.
 
 To browse your workflows, select **[!UICONTROL Outbound workflows]** in the left navigation.
 
@@ -36,7 +36,7 @@ An Outbound Workflow connects four elements:
 * **Goal**—The outcome you want from the outreach, such as booking a discovery call or increasing event registration.
 * **Targeting filters**—Conditions that determine which prospects are eligible.
 * **Touchpoint cadence**—The ordered sequence of email, phone call, and LinkedIn InMail steps.
-* **Personalized email content**—AI-generated content based on the prospect profile, account context, engagement history, and recent news.
+* **Personalized email content**—Fixed copy, personalization tokens, data questions, and AI-written sections that resolve for each prospect.
 
 The AI uses the goal to suggest targeting filters, design the cadence, draft touchpoint prompts, and personalize every generated email.
 
@@ -47,7 +47,11 @@ The AI uses the goal to suggest targeting filters, design the cadence, draft tou
 | **Outbound Workflow** | A reusable outbound activity defined by a goal, targeting filters, cadence, and settings. |
 | **Goal** | What the outreach should accomplish. |
 | **Touchpoint** | One step in the cadence (email, phone call, or LinkedIn InMail), scheduled relative to enrollment. |
-| **Touchpoint prompt** | Instructions the AI follows when generating an email subject line and body for a prospect, including tone, length, focus, and call to action. |
+| **Touchpoint content** | The subject and body you configure for an email step, including fixed text, personalization tokens, data questions, and AI instructions. |
+| **Personalization token** | A placeholder for a CRM or Marketo field, with optional default text when the prospect has no value. |
+| **Data question** | A question whose answer is retrieved from the prospect's Marketo data and inserted into the email. |
+| **AI instruction** | Instructions for a specific section that AI writes for each prospect, while text outside the instruction stays as written. |
+| **Preview** | A sample email generated for a selected prospect so that you can check the touchpoint before adding prospects. Previewing does not send an email or enroll the prospect. |
 | **Cadence** | The full sequence of touchpoints: how many, in what order, and on which days. |
 | **Targeting filter** | A condition that limits the Outbound Workflow to a subset of prospects. |
 | **Draft** | A generated email that is not yet approved. Each draft shows whether it passed all quality checks or needs edits. |
@@ -117,21 +121,125 @@ If another representative is already contacting the prospect, [!DNL Marketo Qual
 
 ### Configure touchpoints {#step-3-generate-and-review-touchpoints}
 
-After you configure targeting, AI analyzes the goal and targeting criteria, defines the cadence, and writes a prompt for each touchpoint. The cadence can include email, phone call, and LinkedIn InMail steps.
+After you configure targeting, AI analyzes the goal and targeting criteria, defines the cadence, and suggests content for each touchpoint. The cadence can include email, phone call, and LinkedIn InMail steps.
 
-The touchpoints use a sequence layout that makes the order of steps easy to scan.
+To configure an email during workflow creation, open **[!UICONTROL Touchpoints]**, select its step in the sequence, and select **[!UICONTROL Edit]**. To change an existing workflow, open **[!UICONTROL Configurations]** > **[!UICONTROL Goals & touchpoints]** and select the email step.
 
-![Touchpoints](assets/create-workflow-touchpoints.png){width="800" zoomable="yes"}
+![Touchpoint editor with a subject, fixed copy, a CRM token with default text, an AI instruction, and a booking link](assets/touchpoint-editor-content.png){width="800" zoomable="yes"}
 
-To read its prompt, expand an email touchpoint. The prompt guides the AI as it writes each prospect's email, including tone, length, focus, and CTA.
+The editor gives you control over which parts stay fixed and which parts change for each prospect:
 
-To insert a field in the email subject or body, select **[!UICONTROL Personalize]** in the email editor. CRM and Marketo tokens fill in prospect values, with optional fallback text for missing values.
+| Content | What happens for each prospect |
+| --- | --- |
+| Fixed text | Your wording stays as written. |
+| Personalization token | The selected CRM or Marketo field value replaces the token, or its default text is used when the value is missing. |
+| Data question | The answer from the prospect's Marketo data is inserted into the email. |
+| AI instruction | AI writes the marked section using your instructions and the available prospect context. |
+| Booking link | Your configured booking link is inserted with the display text you choose. |
 
-For leads, contact and account tokens use the lead's linked records. For example, use a contact job title token to personalize a lead's email with the linked contact's role. The token picker identifies the source object so that you can distinguish lead, contact, and account fields with the same name.
+An email without AI instructions is a static email: its body keeps your wording, with personalization placeholders filled in. There is no separate static-email setting. A blank subject is handled separately: AI writes a subject line for each prospect even when you wrote the body yourself.
 
-CRM tokens for fields that link to another record insert that record's name, such as the campaign name, rather than its ID.
+To see an interactive explanation of the editor without changing your content, expand **[!UICONTROL See how it works]**.
 
-To insert your booking link, select **[!UICONTROL Meeting booking]** and enter the link text. Leave the text empty to show **[!UICONTROL Book a meeting]**. See [Meeting booking](#meeting-booking).
+#### Write the subject and body
+
+1. To use your own subject, enter it in **[!UICONTROL Subject]**.
+
+   You can include personalization tokens in the subject. Leave the subject blank if you want AI to write it for each prospect.
+
+1. Enter the body text that you want to keep unchanged.
+1. Use the formatting toolbar to apply emphasis, lists, alignment, or links.
+1. Add personalization tokens, data questions, or AI-written sections where the content should vary.
+
+The email signature configured in [Profile settings](profile-settings.md#email-settings) is appended automatically. Avoid typing the same signature into every touchpoint.
+
+#### Insert personalization tokens and fallback text
+
+Use tokens for values that already exist in CRM or Marketo, rather than asking AI to invent a name, title, or company.
+
+1. Place the cursor where the value should appear in the subject or body.
+1. Select **[!UICONTROL Personalize]**, then choose **[!UICONTROL CRM]** or **[!UICONTROL Marketo]**.
+1. Search or browse the available fields and select a token.
+
+   CRM fields are grouped by source object, including **[!UICONTROL Lead]**, **[!UICONTROL Contact]**, and **[!UICONTROL Account]**. Check the source when several objects have fields with the same name.
+
+1. To handle a missing field value, enter fallback text in **[!UICONTROL Default value]** and select **[!UICONTROL Add default]**.
+
+   For example, use `there` as the default for a first-name token so that the greeting reads `Hello there,` when the name is missing.
+
+   ![Default value editor for a CRM first-name token with there as fallback text](assets/touchpoint-token-fallback.png){width="800" zoomable="yes"}
+
+1. To change the fallback later, select the inserted token, edit **[!UICONTROL Default value]**, and select **[!UICONTROL Update]**.
+
+You can also type `/` in the subject or body to open token insertion.
+
+For leads, contact and account tokens use the lead's linked records. For example, use a contact job title token to personalize a lead's email with the linked contact's role. CRM tokens for fields that link to another record insert that record's name, such as the campaign name, rather than its ID.
+
+#### Insert a data question
+
+Use a data question when you need an answer about the prospect's Marketo activity rather than a single stored field. For example, ask about the prospect's most recent meaningful engagement or last event attended.
+
+1. Place the cursor where the answer should appear and select **[!UICONTROL Personalize]** > **[!UICONTROL Marketo]**.
+
+   ![Marketo personalization menu with suggested data questions and the Write your own question option](assets/touchpoint-marketo-questions.png){width="800" zoomable="yes"}
+
+1. Select a suggested question, such as **[!UICONTROL Recent engagement]**, or select **[!UICONTROL Write your own question]** and type the question in the inserted placeholder.
+1. Preview the touchpoint for prospects with and without relevant activity before using the answer in outreach.
+
+Keep the surrounding copy appropriate for the answer. A question inserts an answer at its position; use an AI instruction instead when you want AI to write a complete sentence or paragraph.
+
+#### Add AI-written sections
+
+Use AI instructions only for the parts that need to be written for each prospect. Keep approved wording outside the instruction.
+
+1. To add a new instruction, place the cursor in the body and select **[!UICONTROL Write with AI]**.
+1. Enter what AI should write in the highlighted section.
+
+   For example, enter `Write one brief sentence about lead qualification for a software marketing leader. Use no claims about recent activity.`
+
+1. To turn existing text into an instruction, select that text and select **[!UICONTROL Write with AI]**.
+1. Preview the email to check both the AI-written section and the fixed copy around it.
+
+The editor shows a count of personalization tokens and AI instructions below the body. Use the highlighting and counts to check that text you intend to send verbatim has not been marked as an AI instruction.
+
+To adjust the shared writing guidance, select **[!UICONTROL Customize writing style]** above the sequence, then open **[!UICONTROL Email instructions]** in Profile settings. See [Email drafting context](profile-settings.md#email-drafting-context).
+
+#### Insert your booking link
+
+Configure your booking link in [Profile settings](profile-settings.md#calendar-configuration) before using it in outreach.
+
+1. Place the cursor where you want the link and select **[!UICONTROL Insert booking link]**.
+1. In **[!UICONTROL Display as]**, enter the text that the recipient should see.
+
+   For example, enter `Explore lead qualification together`, or leave it empty to use **[!UICONTROL Book a meeting]**.
+
+1. Select **[!UICONTROL Add label]**.
+
+To change the text later, select the booking-link placeholder and update its label. See [Meeting booking](#meeting-booking) for booking behavior and tracking.
+
+#### Preview an email for a prospect
+
+Preview each email touchpoint before adding prospects. Previewing generates a sample only; it does not send an email or enroll the selected prospect.
+
+1. In the email step, switch from **[!UICONTROL Edit]** to **[!UICONTROL Preview]**.
+1. Next to **[!UICONTROL To]**, select **[!UICONTROL Choose prospect source]**.
+1. Choose **[!UICONTROL Leads]**, **[!UICONTROL Contacts]**, **[!UICONTROL People list]**, or **[!UICONTROL Marketing highlights]**, then select a prospect.
+1. Wait for the preview to finish, then review the resolved subject and body.
+
+   Check the fixed wording, token values, fallback text, data answers, and AI-written sections. Also check that a configured booking link and your signature appear as intended.
+
+   ![Completed touchpoint preview for a fictional prospect, with fallback greeting and an AI-written sentence](assets/touchpoint-preview-result.png){width="800" zoomable="yes"}
+
+1. To refine the result, return to **[!UICONTROL Edit]**, change the content, and switch to **[!UICONTROL Preview]** again.
+1. Repeat with a few prospects, including prospects with missing field values.
+
+>[!NOTE]
+>
+>A preview is not the final email saved for outreach. Final emails are generated when you add prospects, and updated prospect data or context can change the content. Previewing does not replace [reviewing and approving the final emails](#review-and-refine-generated-emails).
+
+#### Set the touchpoint delay
+
+Under **[!UICONTROL Send]**, select **[!UICONTROL Now]** for no wait. To add a delay, select **[!UICONTROL After]**, enter an amount, and choose **[!UICONTROL Days]**, **[!UICONTROL Hours]**, or **[!UICONTROL Minutes]**. The delay is relative to enrollment for the first touchpoint or completion of the preceding touchpoint for later steps. The workflow's send window still controls when emails can be sent.
 
 #### Regenerate the cadence
 
@@ -141,17 +249,15 @@ If the cadence is not what you want, select **[!UICONTROL Regenerate]** and ente
 * `Lead with an executive briefing offer in the first email`
 * `Add a nurture touch focused on a relevant case study`
 
-AI rewrites the full cadence based on your instruction. To adjust one email touchpoint, edit its prompt instead of regenerating the entire cadence.
-
-Set a touchpoint delay in days, hours, and minutes. Set the days, hours, and minutes to `0` to send the touchpoint with no wait after enrollment or completion of the preceding touchpoint. Use a longer delay to space later touchpoints within the cadence.
+AI rewrites the full cadence based on your instruction. To adjust one email touchpoint, edit its content instead of regenerating the entire cadence.
 
 #### Use the Knowledge Center in prompts
 
-If your organization has built a [Knowledge Center](admin-settings.md#knowledge-center) playbook, refer to it in the prompt. Name the document and describe the context to use. For example, enter `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
+If your organization has built a [Knowledge Center](admin-settings.md#knowledge-center) playbook, refer to it in an AI instruction. Name the document and describe the context to use. For example, enter `Use the ABC positioning guide from the Knowledge Center and focus on the security value proposition`.
 
-When the cadence and prompts are ready, continue to settings.
+When the cadence and content are ready, continue to settings.
 
-Refine the touchpoint prompts before generating prospect emails. AI uses these prompts for every selected prospect.
+Refine and preview the touchpoint content before generating prospect emails. The same template is used for every selected prospect.
 
 ### Configure Outbound Workflow settings {#step-4-configure-outbound-workflow-settings}
 
@@ -196,7 +302,7 @@ AI generates a personalized email for each selected prospect and email touchpoin
 
 The **[!UICONTROL Review touchpoints]** page shows progress as drafts are written, checked, and scored. The **[!UICONTROL Generation summary]** shows how many prospects' drafts are ready while the rest are still being written. The chart fills in as checks finish, and the page updates automatically without a refresh. To continue working during generation, select **[!UICONTROL Notify when ready]**.
 
-For each prospect, the AI combines the touchpoint prompt with person and account data, engagement history, and recent news to produce a subject line and body.
+For each prospect, Marketo Qualifier resolves the touchpoint's personalization tokens and data questions and generates any AI-written sections. AI instructions can use person and account data, engagement history, and recent news. Fixed text outside those instructions stays as written.
 
 Generated emails use any additional data saved against a prospect, including [custom fields imported with the prospect](prospects.md#build-your-prospect-list), so drafts are more relevant. There is no fixed list of supported fields, and new or custom fields work without extra setup. The AI uses this data when it is relevant; if a prospect has no extra data, email generation works as before.
 
@@ -401,7 +507,7 @@ The [Email Outbox](email-outbox.md) lists the automated emails sent on your beha
 Your personal booking page in [!DNL Adobe Marketo Qualifier] lets prospects schedule time with you using open times from your connected Outlook or Google calendar. Times appear in the prospect's own time zone.
 
 * **Booking links**—Connect your calendar and set your availability in [Profile settings](profile-settings.md#calendar-configuration). Marketo Qualifier creates your booking link and adds it to Outbound Workflow emails. You do not need to create, paste, or maintain a scheduling URL.
-* **Cadence placement**—Marketo Qualifier inserts your booking link at relevant points in a cadence. To place it yourself, select **[!UICONTROL Meeting booking]** in the email editor and enter your link text, or leave it empty to show **[!UICONTROL Book a meeting]**.
+* **Cadence placement**—Marketo Qualifier inserts your booking link at relevant points in a cadence. To place it yourself, select **[!UICONTROL Insert booking link]** in the touchpoint editor and enter your own text in **[!UICONTROL Display as]**, or leave it empty to show **[!UICONTROL Book a meeting]**. See [Insert your booking link](#insert-your-booking-link).
 * **Booking pause**—When a prospect books a meeting, **[!UICONTROL Meeting Booking Pause]** stops further follow-ups. See [Step 4: Configure Outbound Workflow settings](#step-4-configure-outbound-workflow-settings).
 
 Prospects enter their details in a short booking form and choose an available time. The form details are saved to the prospect in Marketo Qualifier and sent to [!DNL Marketo Engage]. After booking, the prospect receives the confirmation email configured in your profile. You can include a Microsoft Teams meeting link in the confirmation.
@@ -415,7 +521,8 @@ Booked meetings are also recorded on the matching person in Marketo Engage throu
 ## Outbound Workflow best practices
 
 * **Define a specific goal.** Targeting, cadence, and emails all derive from the goal. State the outcome that you want the Outbound Workflow to achieve.
-* **Finalize touchpoint prompts before per-prospect generation.** Review the shared instructions before generating drafts. To refine existing drafts for several prospects, use **[!UICONTROL Rewrite]**.
+* **Finalize touchpoint content before per-prospect generation.** Check which parts are fixed and which are AI instructions before generating drafts. To refine existing drafts for several prospects, use **[!UICONTROL Rewrite]**.
+* **Preview every email touchpoint with a few prospects.** Check tokens, fallback text, and AI-written sections before adding prospects, including cases where field values or activity are missing.
 * **Use Reasoning as a quality check.** If the wrong signal is emphasized or a relevant signal is missing, edit the email or rewrite the selected drafts with clearer instructions.
 * **Match the editing tool to the change.** Use direct edits for wording and tone. Use **[!UICONTROL Generate with AI]** for restructuring or reframing.
 * **Approve only what you have reviewed.** Expand touchpoints, read the content, and refine where needed before enrollment.

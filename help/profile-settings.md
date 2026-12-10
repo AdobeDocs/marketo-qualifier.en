@@ -38,9 +38,9 @@ In the **[!UICONTROL Email settings]** tab, set up your email connections.
 
 ![Email context](assets/profile-email-instructions.png)
 
-Use **[!UICONTROL Email drafting context]** to set the email tone, structure, and style, so that emails are consistent.
+To set the email tone, structure, and style consistently, open the **[!UICONTROL Email instructions]** tab in Profile settings. You can also reach Profile settings by selecting **[!UICONTROL Customize writing style]** above an Outbound Workflow's touchpoint sequence.
 
-Write your context in plain markdown on the **[!UICONTROL Email drafting context]** area. 
+Write your context in plain markdown on the **[!UICONTROL Email instructions]** area.
 Use it to define:
 
 * Tone and voice
